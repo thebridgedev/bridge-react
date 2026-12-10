@@ -9,12 +9,13 @@
 // environment > default, and the hosted pages follow the API address on
 // Bridge's own domains.
 
+import { PRODUCTION_API_BASE_URL } from './api-address';
 import type { BridgeConfig } from '../types/config';
 import { isDevBuild } from './realtime-dev-badge';
 import { logger } from '../utils/logger';
 
 /** Where Bridge's production API lives — the default when no address is set. */
-export const PRODUCTION_API_BASE_URL = 'https://api.thebridge.dev';
+export { PRODUCTION_API_BASE_URL };
 
 /** The standard variables Bridge reads, already mapped to config fields. */
 export interface BridgeEnv {

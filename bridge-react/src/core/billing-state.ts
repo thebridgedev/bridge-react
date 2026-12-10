@@ -13,6 +13,7 @@
 // Kept apart from `billing-refresh.ts` so the startup reads can use it without
 // an import cycle (the runtime imports both).
 
+import { PRODUCTION_API_BASE_URL } from './api-address';
 import {
   fetchBillingState,
   useBridge as useBillingBridge,
@@ -21,7 +22,7 @@ import {
 import { billingRetryDelay, getBridgeAuth } from './bridge-instance';
 import { logger } from '../utils/logger';
 
-const DEFAULT_API_BASE_URL = 'https://api.thebridge.dev';
+const DEFAULT_API_BASE_URL = PRODUCTION_API_BASE_URL;
 
 /** A read older than this is re-read when the tab regains focus or a screen mounts. */
 export const BILLING_STALE_AFTER_MS = 30_000;

@@ -32,6 +32,7 @@
  * instance. Call `stopBridgeRuntime()` (e.g. on provider unmount) to flush the
  * realtime client and unsubscribe from the token store.
  */
+import { PRODUCTION_API_BASE_URL } from './api-address';
 import {
   RealtimeClient,
   fetchBillingState,
@@ -65,7 +66,7 @@ import { logger } from '../utils/logger';
 import { reloadSessionBilling } from './startup-reads';
 import { billingEventReceived } from './billing-refresh';
 
-const DEFAULT_API_BASE_URL = 'https://api.thebridge.dev';
+const DEFAULT_API_BASE_URL = PRODUCTION_API_BASE_URL;
 
 /**
  * Why cached gate verdicts were dropped (TBP-654): a plan change, an

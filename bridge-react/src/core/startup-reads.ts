@@ -17,13 +17,14 @@
 // read again whenever the session changes (sign-in, workspace switch, a token
 // that carries a different plan).
 
+import { PRODUCTION_API_BASE_URL } from './api-address';
 import { useBridge as useBillingBridge } from '@nebulr-group/bridge-auth-core';
 import { getBridgeAuth } from './bridge-instance';
 import { applyEntitlementsChanged } from './snapshot-stores';
 import { refreshBillingState } from './billing-state';
 import { logger } from '../utils/logger';
 
-const DEFAULT_API_BASE_URL = 'https://api.thebridge.dev';
+const DEFAULT_API_BASE_URL = PRODUCTION_API_BASE_URL;
 
 /** Longest the first render waits for one startup read before showing anyway. */
 export const FIRST_RENDER_WAIT_MS = 1500;
