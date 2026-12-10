@@ -91,14 +91,14 @@ beforeEach(() => {
   originalFetch = globalThis.fetch;
   globalThis.fetch = (async (input: RequestInfo | URL) => {
     const url = new URL(String(input));
-    if (url.pathname === '/billing/state') {
+    if (url.pathname.replace(/^\/legacy(?=\/)/, '') === '/billing/state') {
       billingReads += 1;
       return new Response(JSON.stringify({ plan: serverBillingPlan, status: 'active' }), {
         status: 200,
         headers: { 'Content-Type': 'application/json' },
       });
     }
-    if (url.pathname === '/realtime/config') {
+    if (url.pathname.replace(/^\/legacy(?=\/)/, '') === '/realtime/config') {
       return new Response(JSON.stringify({ kind: 'noop' }), { status: 200, headers: { 'Content-Type': 'application/json' } });
     }
     return new Response('{}', { status: 404 });

@@ -40,7 +40,7 @@ class InertWebSocket implements WebSocketLike {
 
 const API = 'http://api.test.local';
 const realtimeFetch = (async (url: string) => {
-  const ok = new URL(url).pathname === '/realtime/config';
+  const ok = new URL(url).pathname.replace(/^\/legacy(?=\/)/, '') === '/realtime/config';
   const body = ok ? { kind: 'appsync', endpoint: 'svc.appsync-realtime-api.eu-west-1.amazonaws.com' } : {};
   return { ok, status: ok ? 200 : 404, json: async () => body };
 }) as unknown as typeof fetch;
@@ -178,7 +178,7 @@ beforeEach(() => {
       reauthorizes += 1;
     }) as never),
     spyOn(globalThis, 'fetch').mockImplementation((async (input: RequestInfo | URL, init?: RequestInit) => {
-      const path = new URL(String(input)).pathname;
+      const path = new URL(String(input)).pathname.replace(/^\/legacy(?=\/)/, '');
       const headers = (init?.headers ?? {}) as Record<string, string>;
       calls.push({ path, auth: String(headers.Authorization ?? ''), appId: String(headers['x-app-id'] ?? '') });
       let next: Answer | undefined;

@@ -51,7 +51,7 @@ describe('precedence: explicit option > environment > default', () => {
   it('reads every field from the environment when nothing is passed', () => {
     const c = resolveBridgeConfig({}, { appId: 'env-app', apiBaseUrl: 'https://api-stage.thebridge.dev', debug: 'true' }, false);
     expect(c.appId).toBe('env-app');
-    expect(c.apiBaseUrl).toBe('https://api-stage.thebridge.dev');
+    expect(c.apiBaseUrl).toBe('https://api-stage.thebridge.dev/legacy');
     expect(c.debug).toBe(true);
   });
 
@@ -64,7 +64,7 @@ describe('precedence: explicit option > environment > default', () => {
     expect(c.appId).toBe('explicit-app');
     expect(c.debug).toBe(false);
     // Not passed explicitly: the environment still fills it.
-    expect(c.apiBaseUrl).toBe('https://api-stage.thebridge.dev');
+    expect(c.apiBaseUrl).toBe('https://api-stage.thebridge.dev/legacy');
   });
 
   it('treats an empty variable as not set', () => {

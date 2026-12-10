@@ -86,7 +86,7 @@ beforeEach(() => {
   originalFetch = globalThis.fetch;
   globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
     const url = typeof input === 'string' ? input : input instanceof URL ? input.href : (input as Request).url;
-    const path = url.startsWith(API) ? url.slice(API.length).split('?')[0] : url;
+    const path = url.startsWith(`${API}/legacy/`) ? url.slice(`${API}/legacy`.length).split('?')[0] : url;
     requests.push(path);
     if (path === '/entitlements') {
       const ws = workspaceOf(new Headers(init?.headers).get('Authorization'));

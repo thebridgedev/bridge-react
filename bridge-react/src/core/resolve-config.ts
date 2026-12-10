@@ -9,7 +9,7 @@
 // environment > default, and the hosted pages follow the API address on
 // Bridge's own domains.
 
-import { PRODUCTION_API_BASE_URL } from './api-address';
+import { legacyApiBase, PRODUCTION_API_BASE_URL } from './api-address';
 import type { BridgeConfig } from '../types/config';
 import { isDevBuild } from './realtime-dev-badge';
 import { logger } from '../utils/logger';
@@ -161,7 +161,8 @@ export function resolveBridgeConfig(
   }
 
   const resolved: ResolvedBridgeConfig = { ...options, appId };
-  if (apiBaseUrl) resolved.apiBaseUrl = apiBaseUrl;
+  // The old API, under /legacy (TBP-1279), also when the app names the API's root.
+  if (apiBaseUrl) resolved.apiBaseUrl = legacyApiBase(apiBaseUrl);
   else delete resolved.apiBaseUrl;
   if (hostedUrl) resolved.hostedUrl = hostedUrl;
   else delete resolved.hostedUrl;

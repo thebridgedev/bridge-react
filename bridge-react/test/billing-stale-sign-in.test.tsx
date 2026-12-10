@@ -43,7 +43,7 @@ beforeEach(() => {
   globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
     const url = new URL(String(input));
     const auth = String(((init?.headers ?? {}) as Record<string, string>).Authorization ?? '');
-    if (url.pathname === '/billing/state') {
+    if (url.pathname.replace(/^\/legacy(?=\/)/, '') === '/billing/state') {
       billingAuth.push(auth);
       // Bridge refuses the out-of-date token and accepts the fresh one.
       if (auth === `Bearer ${STALE}`) {

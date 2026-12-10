@@ -76,7 +76,7 @@ beforeEach(() => {
   originalFetch = globalThis.fetch;
   globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
     const url = typeof input === 'string' ? input : input instanceof URL ? input.href : (input as Request).url;
-    const path = url.startsWith(API) ? url.slice(API.length).split('?')[0] : url;
+    const path = url.startsWith(`${API}/legacy/`) ? url.slice(`${API}/legacy`.length).split('?')[0] : url;
     if (path === '/usage/quota/qr_codes') {
       return json(200, { metric: 'qr_codes', used, limit: 1, remaining: 1 - used, policy: 'hard', kind: 'counter', warningLevel: null });
     }
