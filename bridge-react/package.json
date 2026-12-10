@@ -102,7 +102,7 @@
   },
   "devDependencies": {
     "@happy-dom/global-registrator": "^20.10.6",
-    "@nebulr-group/bridge-auth-core": "0.8.1-legacy-alpha.0",
+    "@nebulr-group/bridge-auth-core": "0.8.1-legacy-alpha.1",
     "@rollup/plugin-terser": "^0.4.4",
     "@rollup/plugin-typescript": "^11.1.6",
     "@tanstack/react-router": "^1",
