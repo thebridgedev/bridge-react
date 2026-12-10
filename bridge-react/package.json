@@ -1,6 +1,6 @@
 {
   "name": "@nebulr-group/bridge-react",
-  "version": "0.9.2",
+  "version": "0.9.2-legacy-alpha.0",
   "description": "The Bridge for React: sign-in, workspaces and roles, feature flags, Stripe subscriptions and plan limits, with React Router or TanStack Router.",
   "main": "dist/index.cjs.js",
   "module": "dist/index.esm.js",
@@ -82,7 +82,7 @@
   "peerDependencies": {
     "react": "^16.0.0 || ^17.0.0 || ^18.0.0 || ^19.0.0",
     "react-dom": "^16.0.0 || ^17.0.0 || ^18.0.0 || ^19.0.0",
-    "@nebulr-group/bridge-auth-core": ">=0.8.1 <1.0.0",
+    "@nebulr-group/bridge-auth-core": ">=0.8.1-legacy-alpha.0 <1.0.0",
     "react-router": ">=6.4.0 <8.0.0",
     "@tanstack/react-router": "^1.0.0"
   },
@@ -102,7 +102,7 @@
   },
   "devDependencies": {
     "@happy-dom/global-registrator": "^20.10.6",
-    "@nebulr-group/bridge-auth-core": "0.8.0",
+    "@nebulr-group/bridge-auth-core": "0.8.1-legacy-alpha.0",
     "@rollup/plugin-terser": "^0.4.4",
     "@rollup/plugin-typescript": "^11.1.6",
     "@tanstack/react-router": "^1",
