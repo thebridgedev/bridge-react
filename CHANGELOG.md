@@ -2,6 +2,14 @@
 
 ## [Unreleased]
 
+## [1.0.0-alpha.3] - 2026-12-11
+
+Still on `@nebulr-group/bridge-auth-core` 1.0.0-alpha.37 and built from bridge-svelte 1.0.0-alpha.43. Release branch: v1.0.
+
+### Changed
+
+- **Server session mode signs in with the app's own forms again, unless the app says hosted.** With `serverSession`, the sign-in and sign-up pages follow the app's "Where users sign in" setting, as without it: the app's own forms (the sign-in starts on the server, and the forms sign in on its request), or Bridge's hosted page when the app chose it. This takes back 1.0.0-alpha.2's change: Bridge accepts sign-in with the app's own forms in this mode. An app that turned Bridge's hosted page off needs Bridge's TBP-1315 for that; until then, such an app chooses the hosted page in its setting.
+
 ## [1.0.0-alpha.2] - 2026-12-11
 
 Still on `@nebulr-group/bridge-auth-core` 1.0.0-alpha.37 and built from bridge-svelte 1.0.0-alpha.43. Release branch: v1.0.

@@ -53,11 +53,3 @@ describe('starting a sign-in on the app\'s server', () => {
 		expect(fetchFn).toHaveBeenCalledOnce();
 	});
 });
-
-describe('where a sign-in happens in server session mode', () => {
-	it("is Bridge's hosted page until Bridge supports the app's own forms there (TBP-1315)", async () => {
-		const { hostedInSession } = await import('./server-sign-in.js');
-		expect(hostedInSession('/auth/session')).toBe(true);
-		expect(hostedInSession(null)).toBe(false);
-	});
-});

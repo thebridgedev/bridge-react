@@ -55,13 +55,3 @@ export function hostedPageOn(start: ServerSignInStart, page: 'sign-in' | 'sign-u
 	if (page === 'sign-up') url.searchParams.set('page', 'sign-up');
 	return url.toString();
 }
-
-/**
- * Server session mode signs in on Bridge's hosted page (lead decision, 11 Dec 2026): Bridge cannot yet finish a sign-in
- * made with the app's own forms on a request the app's server started (TBP-1315, G4). The forms' path in <BridgeAuthRoutes> (start on the
- * server, then `signIn.request.use(id)`) stays, and is taken once Bridge supports it.
- */
-const EMBEDDED_IN_SESSION = false;
-export function hostedInSession(serverSession: string | null): boolean {
-	return serverSession !== null && !EMBEDDED_IN_SESSION;
-}
