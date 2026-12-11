@@ -11,12 +11,12 @@
 import { billingNotice, type BillingNotice as Notice } from '@nebulr-group/bridge-auth-core';
 import { useMemo, type HTMLAttributes, type MouseEvent } from 'react';
 import { billingGate } from '../../core/billing-gate.js';
-import { bridgeClient, peekConfig } from '../../core/client.js';
+import { bridgeClient } from '../../core/client.js';
 import { canManageBilling } from '../../core/flags.js';
 import type { BridgeTranslator } from '../../core/i18n.js';
 import { billing, plans } from '../../core/stores.js';
 import { cx } from '../../react/cx.js';
-import { useStore } from '../../react/hooks.js';
+import { useConfig, useStore } from '../../react/hooks.js';
 import { useTranslator } from '../../react/translator.js';
 import { formatDate } from './plan-format.js';
 
@@ -47,7 +47,7 @@ const BLOCKED: Notice = { kind: 'blocked' };
 
 export function BillingNotice({ chassis = 'rail', mode = 'soft', actionHref, onActionClick, className, style, ...rest }: BillingNoticeProps) {
 	const t = useTranslator();
-	const config = peekConfig();
+	const config = useConfig();
 	const base = config?.billingBase ?? '/subscription';
 	const client = useStore(bridgeClient);
 	const canManage = useStore(useMemo(() => canManageBilling(), [client]));

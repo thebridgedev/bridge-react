@@ -1,4 +1,5 @@
 import { createContext } from 'react';
+import type { ResolvedConfig } from '../core/config.js';
 import type { BridgeLocation } from '../core/router.js';
 
 /**
@@ -7,3 +8,9 @@ import type { BridgeLocation } from '../core/router.js';
  * where the store follows the router. Internal.
  */
 export const ServerPageLocation = createContext<BridgeLocation | null>(null);
+
+/**
+ * The resolved settings in a server render, as `<BridgeBootstrap>` resolved them: the package's settings store is shared
+ * between requests on a server, so it is never set there. Null in the browser, where the store holds them. Internal.
+ */
+export const ServerConfig = createContext<ResolvedConfig | null>(null);

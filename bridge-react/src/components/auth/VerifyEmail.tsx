@@ -10,9 +10,10 @@
  * Signing up again with an address that already has an account, at the app's limit of workspaces one person can create,
  * signs the person in: the page says "You already have an account, so we signed you in", then the usual workspace pick.
  */
+import { useConfig } from '../../react/hooks.js';
 import { isBridgeError, type SignInOptions, type SignInStep, type WorkspaceChoice } from '@nebulr-group/bridge-auth-core';
 import { useRef, useState, type FormEvent, type HTMLAttributes, type ReactNode } from 'react';
-import { getBridge, peekConfig } from '../../core/client.js';
+import { getBridge } from '../../core/client.js';
 import type { BridgeMessages } from '../../core/config.js';
 import { fieldValue } from '../../core/form-check.js';
 import { errorMessage } from '../../core/i18n.js';
@@ -69,7 +70,7 @@ type State =
 
 export function VerifyEmail({ token = undefined, headingSnippet, onSignIn, onError, passwordStrength = true, messages, ...rest }: VerifyEmailProps) {
 	const t = useTranslator(messages);
-	const config = peekConfig();
+	const config = useConfig();
 	const authBase = config?.authBase ?? '/auth';
 
 	const [view, setViewState] = useState<State>({ step: 'checking' });

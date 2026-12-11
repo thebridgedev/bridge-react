@@ -6,8 +6,9 @@
  * It renders only when `<BridgeBootstrap>` has `handoff={{ loopback: true }}`, and it refuses any request whose return
  * address is not `http://127.0.0.1:<port>` or `http://[::1]:<port>`.
  */
+import { useConfig } from '../../react/hooks.js';
 import { useRef, useState, type FormEvent, type HTMLAttributes, type ReactNode } from 'react';
-import { getBridge, peekConfig } from '../../core/client.js';
+import { getBridge } from '../../core/client.js';
 import type { BridgeMessages } from '../../core/config.js';
 import { fieldValue, looksLikeEmail } from '../../core/form-check.js';
 import { handoffSignIn, readHandoff, returnToProgram, type HandoffState } from '../../core/handoff.js';
@@ -35,7 +36,7 @@ export interface HandoffSignInProps extends Omit<HTMLAttributes<HTMLDivElement>,
 
 export function HandoffSignIn({ program = undefined, headingSnippet, onDone, messages, ...rest }: HandoffSignInProps) {
 	const t = useTranslator(messages);
-	const handoff = peekConfig()?.handoff ?? null;
+	const handoff = useConfig()?.handoff ?? null;
 	const name = program ?? handoff?.program ?? '';
 
 	const [view, setViewState] = useState<HandoffState | null>(null);

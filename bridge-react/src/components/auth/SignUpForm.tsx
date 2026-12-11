@@ -21,9 +21,10 @@
  * scores on its servers. A password from a public data leak is refused, or on Warn taken once the person confirms. A
  * meter shows how strong the password is, never "strong" for one the app's rules refuse.
  */
+import { useConfig } from '../../react/hooks.js';
 import { emailConfirmationOf, hostedPageRedirect, isBridgeError, type SignInOptions, type SignInStep, type SignUpCodeStep, type SignUpFields, type WorkspaceChoice } from '@nebulr-group/bridge-auth-core';
 import { useEffect, useRef, useState, type FormEvent, type HTMLAttributes, type ReactNode } from 'react';
-import { getBridge, peekConfig } from '../../core/client.js';
+import { getBridge } from '../../core/client.js';
 import type { BridgeMessages } from '../../core/config.js';
 import { decimalOnly, fieldValue, looksLikeEmail, wholeNumberOnly } from '../../core/form-check.js';
 import { errorMessage } from '../../core/i18n.js';
@@ -176,7 +177,7 @@ export function SignUpForm({
 		const known = (['day', 'week', 'month', 'year'] as const).find((each) => each === every);
 		return money === '' || known === undefined ? { plan: chosen } : { plan: chosen, currency: money, interval: known };
 	}
-	const config = peekConfig();
+	const config = useConfig();
 	const authBase = config?.authBase ?? '/auth';
 	/** The sign-in page as an address, with this page's query (a hosted sign-in's request): where a provider's answer is finished. */
 	function signInPage(): string {

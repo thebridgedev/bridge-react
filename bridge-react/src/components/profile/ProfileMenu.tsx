@@ -24,11 +24,11 @@
  * ```
  */
 import { useEffect, useId, useRef, useState, type FocusEvent, type HTMLAttributes, type KeyboardEvent, type MouseEvent, type ReactNode } from 'react';
-import { bridgeClient, peekConfig } from '../../core/client.js';
+import { bridgeClient } from '../../core/client.js';
 import type { BridgeMessages } from '../../core/config.js';
 import { displayName, initials, menuRows, moveFocus, openingFocus, signedOutLinks, type MenuHref } from '../../core/profile-menu.js';
 import { flags, workspaces as myWorkspaces } from '../../core/stores.js';
-import { useMe, useSession, useStore, useUser, useWorkspace } from '../../react/hooks.js';
+import { useConfig, useMe, useSession, useStore, useUser, useWorkspace } from '../../react/hooks.js';
 import { useTranslator } from '../../react/translator.js';
 import { SignOutButton } from '../auth/SignOutButton.js';
 import { WorkspaceChooser } from '../auth/WorkspaceChooser.js';
@@ -94,7 +94,7 @@ export function ProfileMenu({
 }: ProfileMenuProps) {
 	const id = `bridge-profile-menu-${useId().replace(/:/g, '')}`;
 	const t = useTranslator(messages);
-	const config = peekConfig();
+	const config = useConfig();
 	const authBase = config?.authBase ?? '/auth';
 	const billingBase = config?.billingBase ?? '/subscription';
 

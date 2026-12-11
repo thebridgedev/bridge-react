@@ -27,14 +27,14 @@
  */
 import { readReturnTo, signInPlaceOf, signsInOnHostedPage, withReturnTo } from '@nebulr-group/bridge-auth-core';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { getBridge, peekConfig } from '../../core/client.js';
+import { getBridge } from '../../core/client.js';
 import type { BridgeMessages } from '../../core/config.js';
 import { errorMessage } from '../../core/i18n.js';
 import { chooseEmail, emailChosen, firstView, isCodePage, isTvLike, phoneSignInOf, type PhoneSignIn } from '../../core/phone-sign-in.js';
 import { goto } from '../../core/router.js';
 import { authPageAt, type AuthPage } from '../../core/routes.js';
 import { signInOnServer } from '../../core/server-sign-in.js';
-import { useMe, usePageUrl, useSession, useSignedIn } from '../../react/hooks.js';
+import { useConfig, useMe, usePageUrl, useSession, useSignedIn } from '../../react/hooks.js';
 import { useTranslator } from '../../react/translator.js';
 import { MyProfile } from '../profile/MyProfile.js';
 import { ProfileSecuritySettings } from '../profile/SecuritySettings.js';
@@ -75,7 +75,7 @@ const SETTLING = (
 export function BridgeAuthRoutes({ frame, heading, messages }: BridgeAuthRoutesProps) {
 	const t = useTranslator(messages);
 	const url = usePageUrl();
-	const config = peekConfig();
+	const config = useConfig();
 	const current = authPageAt(url.pathname.replace(/\/+$/, '') || '/', config?.authBase ?? '/auth');
 	const session = useSession();
 	const signedIn = useSignedIn();

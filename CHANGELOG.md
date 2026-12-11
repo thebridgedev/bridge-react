@@ -2,6 +2,14 @@
 
 ## [Unreleased]
 
+## [1.0.0-alpha.5] - 2026-12-11
+
+Still on `@nebulr-group/bridge-auth-core` 1.0.0-alpha.37 and built from bridge-svelte 1.0.0-alpha.43. Release branch: v1.0.
+
+### Fixed
+
+- **Server session mode: the package's components render on the server with the settings `<BridgeBootstrap>` was given.** The sign-in, billing and profile components read the package's settings store while rendering, and a server never sets it (it is shared between requests), so a server render drew them as if nothing were configured: with `hosted`, the sign-in page drew a spinner on the server and `<HostedSignIn>` in the browser, React's hydration error #418. They now read the settings `<BridgeBootstrap>` resolved for that render. Found by bridge-nextjs's stage run (TBP-1190).
+
 ## [1.0.0-alpha.4] - 2026-12-11
 
 Still on `@nebulr-group/bridge-auth-core` 1.0.0-alpha.37 and built from bridge-svelte 1.0.0-alpha.43. Release branch: v1.0.

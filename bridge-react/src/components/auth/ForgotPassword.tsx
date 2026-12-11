@@ -3,10 +3,11 @@
  * email is on its way. On an app set to codes it asks for a code instead: the code screen, then "Choose a new password"
  * with the app's checklist, then "Password changed" with a way to sign in. A code reset never signs anyone in.
  */
+import { useConfig } from '../../react/hooks.js';
 import { emailConfirmationOf, type EmailCodeStep, type PasswordResetToken, type SignInOptions } from '@nebulr-group/bridge-auth-core';
 import { useRef, useState, type FormEvent, type HTMLAttributes, type ReactNode } from 'react';
 import { takeCarriedEmail } from '../../core/carry.js';
-import { getBridge, peekConfig } from '../../core/client.js';
+import { getBridge } from '../../core/client.js';
 import type { BridgeMessages } from '../../core/config.js';
 import { fieldValue, looksLikeEmail } from '../../core/form-check.js';
 import { errorMessage } from '../../core/i18n.js';
@@ -40,7 +41,7 @@ export interface ForgotPasswordProps extends Omit<HTMLAttributes<HTMLDivElement>
 
 export function ForgotPassword({ heading = undefined, headingSnippet, description = undefined, loginHref = undefined, onSent, onDone, messages, preview = undefined, ...rest }: ForgotPasswordProps) {
 	const t = useTranslator(messages);
-	const authBase = peekConfig()?.authBase ?? '/auth';
+	const authBase = useConfig()?.authBase ?? '/auth';
 
 	const [email, setEmail] = useState('');
 	const [loading, setLoading] = useState(false);

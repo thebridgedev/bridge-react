@@ -6,9 +6,10 @@
  * With `storage: 'memory'` the verifier waited in localStorage, which every tab of the origin shares, so the tab the
  * link opens in signs in itself and holds the session in its own memory.
  */
+import { useConfig } from '../../react/hooks.js';
 import { isBridgeError, type SignInStep, type WorkspaceChoice } from '@nebulr-group/bridge-auth-core';
 import { useRef, useState, type HTMLAttributes, type ReactNode } from 'react';
-import { getBridge, peekConfig } from '../../core/client.js';
+import { getBridge } from '../../core/client.js';
 import type { BridgeMessages } from '../../core/config.js';
 import { errorMessage } from '../../core/i18n.js';
 import { previewLink } from '../../core/link-preview.js';
@@ -53,7 +54,7 @@ type State =
 
 export function MagicLinkLanding({ token = undefined, headingSnippet, onSignIn, onError, messages, ...rest }: MagicLinkLandingProps) {
 	const t = useTranslator(messages);
-	const config = peekConfig();
+	const config = useConfig();
 	const authBase = config?.authBase ?? '/auth';
 
 	const [view, setViewState] = useState<State>({ step: 'checking' });

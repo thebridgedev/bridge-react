@@ -12,10 +12,10 @@
  */
 import type { QuotaSnapshot } from '@nebulr-group/bridge-auth-core';
 import { useMemo, type HTMLAttributes, type MouseEvent } from 'react';
-import { bridgeClient, peekConfig } from '../../core/client.js';
+import { bridgeClient } from '../../core/client.js';
 import { canManageBilling } from '../../core/flags.js';
 import { cx } from '../../react/cx.js';
-import { useQuota, useStore } from '../../react/hooks.js';
+import { useConfig, useQuota, useStore } from '../../react/hooks.js';
 import { useTranslator } from '../../react/translator.js';
 import { quotaBannerCopy, quotaBannerState } from './quota-copy.js';
 
@@ -32,7 +32,7 @@ export interface QuotaBannerProps extends HTMLAttributes<HTMLDivElement> {
 
 export function QuotaBanner({ metric, label, actionHref, onActionClick, className, ...rest }: QuotaBannerProps) {
 	const t = useTranslator();
-	const base = peekConfig()?.billingBase ?? '/subscription';
+	const base = useConfig()?.billingBase ?? '/subscription';
 	const client = useStore(bridgeClient);
 	const canManage = useStore(useMemo(() => canManageBilling(), [client]));
 	const quota = useQuota(metric);

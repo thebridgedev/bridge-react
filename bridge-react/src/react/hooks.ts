@@ -5,10 +5,11 @@
  */
 import type { Bridge, FlagReason, Me, MyWorkspace, SessionState, SessionUser } from '@nebulr-group/bridge-auth-core';
 import { useContext, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
-import { bridgeClient } from '../core/client.js';
+import { bridgeClient, bridgeConfig } from '../core/client.js';
+import type { ResolvedConfig } from '../core/config.js';
 import { currentLocation, currentUrl, type BridgeLocation } from '../core/router.js';
 import { flagReason, flag } from '../core/flags.js';
-import { ServerPageLocation } from './page-location.js';
+import { ServerConfig, ServerPageLocation } from './page-location.js';
 import { noteSession, quotaStore, readState, trackingOf, type QuotaHandle, type QuotaState } from '../core/quota.js';
 import type { Readable } from '../core/store.js';
 import { me, session, signedIn, user, workspace, workspaces, type Resource } from '../core/stores.js';
@@ -150,4 +151,11 @@ export function usePageUrl(): URL {
 		() => (typeof window === 'undefined' && given !== null ? new URL(`${given.pathname}${given.search}${given.hash}`, 'http://localhost') : currentUrl()),
 		[here, given],
 	);
+}
+
+/** The resolved settings while rendering: the store's in the browser, `<BridgeBootstrap>`'s in a server render. Internal. */
+export function useConfig(): ResolvedConfig | null {
+	const stored = useStore(bridgeConfig);
+	const given = useContext(ServerConfig);
+	return typeof window === 'undefined' && given !== null ? given : stored;
 }

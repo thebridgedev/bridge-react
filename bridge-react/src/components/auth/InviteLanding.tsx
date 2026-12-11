@@ -11,13 +11,13 @@
  */
 import { isBridgeError, type InvitePreview } from '@nebulr-group/bridge-auth-core';
 import { useRef, useState, type HTMLAttributes, type ReactNode } from 'react';
-import { getBridge, peekConfig } from '../../core/client.js';
+import { getBridge } from '../../core/client.js';
 import type { BridgeMessages } from '../../core/config.js';
 import { errorMessage, type BridgeMessageKey } from '../../core/i18n.js';
 import { goto } from '../../core/router.js';
 import { get } from '../../core/store.js';
 import { signedIn } from '../../core/stores.js';
-import { useUser } from '../../react/hooks.js';
+import { useConfig, useUser } from '../../react/hooks.js';
 import { useMountOnce } from '../../react/once.js';
 import { useTranslator } from '../../react/translator.js';
 import { Alert } from '../shared/Alert.js';
@@ -49,7 +49,7 @@ const CLOSED_CODES: Record<string, Closed> = { invite_revoked: 'revoked', invite
 
 export function InviteLanding({ token = undefined, headingSnippet, onAccepted, messages, ...rest }: InviteLandingProps) {
 	const t = useTranslator(messages);
-	const config = peekConfig();
+	const config = useConfig();
 	const authBase = config?.authBase ?? '/auth';
 	const user = useUser();
 

@@ -19,9 +19,8 @@
  * Decoration only. Your server refuses the write; this saves the person a click that would be refused.
  */
 import type { ReactNode } from 'react';
-import { peekConfig } from '../../core/client.js';
 import type { QuotaState } from '../../core/quota.js';
-import { useQuota } from '../../react/hooks.js';
+import { useConfig, useQuota } from '../../react/hooks.js';
 import { useTranslator } from '../../react/translator.js';
 
 export interface QuotaGateProps {
@@ -38,7 +37,7 @@ export interface QuotaGateProps {
 export function QuotaGate({ metric, children, atLimit, className = '' }: QuotaGateProps) {
 	const t = useTranslator();
 	const quota = useQuota(metric);
-	const base = peekConfig()?.billingBase ?? '/subscription';
+	const base = useConfig()?.billingBase ?? '/subscription';
 
 	// 'loading' | 'unlimited' | 'metered' | 'available' | 'at-limit'
 	let gateState: string;

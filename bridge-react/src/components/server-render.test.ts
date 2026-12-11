@@ -39,4 +39,17 @@ describe('<BridgeBootstrap> on the server', () => {
 		);
 		expect(html).toContain('data-bridge-auth-route="sign-in"');
 	});
+
+	it('renders the sign-in page by the settings <BridgeBootstrap> was given (hosted), as the browser does', () => {
+		const html = renderToString(
+			createElement(
+				BridgeBootstrap,
+				{ issuer: ISSUER, rules: [{ match: '/', public: true }], serverSession: true, hosted: {}, location: { pathname: '/auth/sign-in', search: '', hash: '' } },
+				createElement(BridgeAuthRoutes),
+			),
+		);
+		expect(html).toContain('data-bridge-auth-route="sign-in"');
+		// <HostedSignIn> starting, as the browser's first render draws it; not the settings-less spinner.
+		expect(html).toContain('data-bridge-hosted="starting"');
+	});
 });

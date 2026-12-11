@@ -3,9 +3,10 @@
  * to sign-in. A password from a public data leak is refused, or on Warn taken once the person confirms; a meter shows
  * how strong the new one is.
  */
+import { useConfig } from '../../react/hooks.js';
 import { isBridgeError, type PasswordRules } from '@nebulr-group/bridge-auth-core';
 import { useRef, useState, type FormEvent, type HTMLAttributes, type ReactNode } from 'react';
-import { getBridge, peekConfig } from '../../core/client.js';
+import { getBridge } from '../../core/client.js';
 import type { BridgeMessages } from '../../core/config.js';
 import { fieldValue } from '../../core/form-check.js';
 import { errorMessage } from '../../core/i18n.js';
@@ -47,7 +48,7 @@ export interface SetPasswordProps extends Omit<HTMLAttributes<HTMLDivElement>, '
 
 export function SetPassword({ token = undefined, heading = undefined, headingSnippet, loginHref = undefined, doneHeading = undefined, doneDescription = undefined, onDone, passwordStrength = true, messages, ...rest }: SetPasswordProps) {
 	const t = useTranslator(messages);
-	const authBase = peekConfig()?.authBase ?? '/auth';
+	const authBase = useConfig()?.authBase ?? '/auth';
 
 	const [linkToken, setLinkToken] = useState<string | null>(null);
 	const [checked, setChecked] = useState(false);

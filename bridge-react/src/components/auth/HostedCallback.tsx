@@ -4,9 +4,10 @@
  * where the person was going. Opened by the hosted page with only `iss` (no request was started), it starts one of its
  * own.
  */
+import { useConfig } from '../../react/hooks.js';
 import { takeReturnTo } from '@nebulr-group/bridge-auth-core';
 import { useState, type ReactNode } from 'react';
-import { getBridge, peekConfig } from '../../core/client.js';
+import { getBridge } from '../../core/client.js';
 import type { BridgeMessages } from '../../core/config.js';
 import { errorMessage } from '../../core/i18n.js';
 import { initiatedStep } from '../../core/initiated.js';
@@ -24,7 +25,7 @@ export interface HostedCallbackProps {
 
 export function HostedCallback({ headingSnippet, messages }: HostedCallbackProps) {
 	const t = useTranslator(messages);
-	const config = peekConfig();
+	const config = useConfig();
 	const authBase = config?.authBase ?? '/auth';
 	const [failure, setFailure] = useState<string | null>(null);
 

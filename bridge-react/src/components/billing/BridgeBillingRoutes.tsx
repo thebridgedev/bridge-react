@@ -33,13 +33,12 @@
  */
 import { readReturnTo, STANDARD_FLAGS } from '@nebulr-group/bridge-auth-core';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { bridgeConfig } from '../../core/client.js';
 import { flag } from '../../core/flags.js';
 import type { BridgeMessageKey } from '../../core/i18n.js';
 import { normalizePath } from '../../core/guard.js';
 import { goto } from '../../core/router.js';
 import { billingInvoiceId, isUnder, parseBillingPage, type BillingPage } from '../../core/routes.js';
-import { usePageUrl, useStore } from '../../react/hooks.js';
+import { useConfig, usePageUrl, useStore } from '../../react/hooks.js';
 import { useTranslator } from '../../react/translator.js';
 import { Spinner } from '../shared/Spinner.js';
 import { AddCardButton } from './AddCardButton.js';
@@ -90,7 +89,7 @@ const DEFAULT_HEADINGS: Record<BillingPage, BridgeMessageKey> = {
 
 export function BridgeBillingRoutes({ frame, heading, back, checkoutNotice = true, invoices = true, billingDetails = true, addCard = true, appName, addons = true, usage = true, usageLabels, nextInvoice = true }: BridgeBillingRoutesProps) {
 	const t = useTranslator();
-	const config = useStore(bridgeConfig);
+	const config = useConfig();
 	const url = usePageUrl();
 	const base = config?.billingBase ?? '/subscription';
 	const manageHref = base || '/';

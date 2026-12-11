@@ -7,11 +7,10 @@
  * workspace's billing.
  */
 import type { HTMLAttributes } from 'react';
-import { peekConfig } from '../../core/client.js';
 import { errorMessage } from '../../core/i18n.js';
 import { invoices, invoiceStatusLabel, isForbidden, type InvoiceBasis } from '../../core/invoices.js';
 import { cx } from '../../react/cx.js';
-import { useStore } from '../../react/hooks.js';
+import { useConfig, useStore } from '../../react/hooks.js';
 import { useTranslator } from '../../react/translator.js';
 import { Alert } from '../shared/Alert.js';
 import { formatAmount, formatDate } from './plan-format.js';
@@ -30,7 +29,7 @@ function period(invoice: InvoiceBasis): string {
 
 export function Invoices({ heading, className, ...rest }: InvoicesProps) {
 	const t = useTranslator();
-	const base = peekConfig()?.billingBase ?? '/subscription';
+	const base = useConfig()?.billingBase ?? '/subscription';
 	const loaded = useStore(invoices);
 	const list = loaded.value ?? [];
 	const hidden = loaded.value === null && isForbidden(loaded.error);

@@ -12,9 +12,10 @@
  * Bridge's hosted page, on Bridge's. The app switches phone sign-in on in Bridge (Authentication › Login); off, this
  * says so. Built on auth-core's `deviceSignIn.start({ name, page })`.
  */
+import { useConfig } from '../../react/hooks.js';
 import { isBridgeError, readReturnTo, signsInOnHostedPage, type DeviceSignInStarted } from '@nebulr-group/bridge-auth-core';
 import { useEffect, useRef, useState, type HTMLAttributes, type ReactNode } from 'react';
-import { getBridge, peekConfig } from '../../core/client.js';
+import { getBridge } from '../../core/client.js';
 import type { BridgeMessages } from '../../core/config.js';
 import { defaultDeviceName, isTvLike } from '../../core/phone-sign-in.js';
 import { goto } from '../../core/router.js';
@@ -52,7 +53,7 @@ const until = (date: Date) => date.toLocaleTimeString([], { hour: '2-digit', min
 
 export function DeviceSignIn({ name = undefined, page = undefined, large = undefined, heading = undefined, headingSnippet, onUseEmail, onSignedIn, messages, className, ...rest }: DeviceSignInProps) {
 	const t = useTranslator(messages);
-	const config = peekConfig();
+	const config = useConfig();
 
 	const [status, setStatusState] = useState<Status>('starting');
 	const statusRef = useRef<Status>('starting');

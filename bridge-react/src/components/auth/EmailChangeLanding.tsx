@@ -10,9 +10,10 @@
  *
  * Neither needs the person to be signed in. Each link works once.
  */
+import { useConfig } from '../../react/hooks.js';
 import { isBridgeError } from '@nebulr-group/bridge-auth-core';
 import { useRef, useState, type HTMLAttributes, type ReactNode } from 'react';
-import { getBridge, peekConfig } from '../../core/client.js';
+import { getBridge } from '../../core/client.js';
 import type { BridgeMessages } from '../../core/config.js';
 import { errorMessage } from '../../core/i18n.js';
 import { me } from '../../core/stores.js';
@@ -40,7 +41,7 @@ type State = { step: 'ready' } | { step: 'working' } | { step: 'next' } | { step
 
 export function EmailChangeLanding({ kind, token = undefined, headingSnippet, onDone, onError, messages, ...rest }: EmailChangeLandingProps) {
 	const t = useTranslator(messages);
-	const config = peekConfig();
+	const config = useConfig();
 	const authBase = config?.authBase ?? '/auth';
 
 	const [view, setViewState] = useState<State>({ step: 'ready' });

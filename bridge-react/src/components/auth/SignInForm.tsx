@@ -39,7 +39,7 @@ import {
 } from '@nebulr-group/bridge-auth-core';
 import { useEffect, useRef, useState, type FormEvent, type HTMLAttributes, type ReactNode } from 'react';
 import { carryEmail } from '../../core/carry.js';
-import { getBridge, peekConfig, takeEndedReason } from '../../core/client.js';
+import { getBridge, takeEndedReason } from '../../core/client.js';
 import type { BridgeMessages } from '../../core/config.js';
 import { fieldValue, looksLikeEmail, showPressed } from '../../core/form-check.js';
 import { holdSignInPage } from '../../core/guard.js';
@@ -54,7 +54,7 @@ import { takeSocialProvider } from '../../core/social-provider.js';
 import { get } from '../../core/store.js';
 import { session } from '../../core/stores.js';
 import { useFieldChecks } from '../../react/field-checks.js';
-import { usePageUrl } from '../../react/hooks.js';
+import { useConfig, usePageUrl } from '../../react/hooks.js';
 import { useTranslator } from '../../react/translator.js';
 import { Alert } from '../shared/Alert.js';
 import { AuthFormWrapper } from '../shared/AuthFormWrapper.js';
@@ -131,7 +131,7 @@ export function SignInForm({
 	...rest
 }: SignInFormProps) {
 	const t = useTranslator(messages);
-	const config = peekConfig();
+	const config = useConfig();
 	const authBase = config?.authBase ?? '/auth';
 	const pageUrl = usePageUrl();
 

@@ -2,9 +2,10 @@
  * Hosted mode (`hosted` in the settings), the sign-in page: starts a sign-in request at Bridge and sends the browser to
  * the page Bridge hosts for the app. `HostedCallback` finishes it when the person comes back.
  */
+import { useConfig } from '../../react/hooks.js';
 import { BridgeError, readReturnTo, stashReturnTo } from '@nebulr-group/bridge-auth-core';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { getBridge, peekConfig } from '../../core/client.js';
+import { getBridge } from '../../core/client.js';
 import type { BridgeMessages } from '../../core/config.js';
 import { errorMessage } from '../../core/i18n.js';
 import { leaveFor } from '../../core/leave.js';
@@ -27,7 +28,7 @@ export interface HostedSignInProps {
 
 export function HostedSignIn({ headingSnippet, messages, page: form = 'sign-in', redirectUri: given = undefined }: HostedSignInProps) {
 	const t = useTranslator(messages);
-	const config = peekConfig();
+	const config = useConfig();
 	const [failure, setFailure] = useState<string | null>(null);
 	// A page left in this tab without a reload (back, a link) stops asking for the hosted page again.
 	const stopLeaving = useRef<(() => void) | null>(null);
