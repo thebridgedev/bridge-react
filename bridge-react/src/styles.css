@@ -3453,3 +3453,318 @@
     outline-offset: -2px;
   }
 }
+
+/* ------------------------------------------------------------------------------------------------------------------
+ * The styles bridge-svelte keeps inside its components (<style> blocks), here for React, which has none. The same rules,
+ * in the same `bridge` layer; the class names are Bridge's own, so they need no scoping.
+ * ------------------------------------------------------------------------------------------------------------------ */
+
+/* auth/BridgeAuthRoutes */
+  /* In the `bridge` layer with the stylesheet, so any CSS of the app wins. */
+  @layer bridge {
+    .bridge-auth-page {
+      display: flex;
+      justify-content: center;
+      padding: var(--bridge-auth-page-padding, 3rem 1rem);
+    }
+    .bridge-auth-profile {
+      width: 100%;
+      max-width: var(--bridge-auth-profile-width, 40rem);
+    }
+    .bridge-auth-team {
+      width: 100%;
+      max-width: var(--bridge-billing-page-width, 60rem);
+    }
+  }
+
+/* auth/DeviceSignIn */
+  @layer bridge {
+    .bridge-device-sign-in {
+      display: contents;
+    }
+    .bridge-device-pair {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+      margin: 0.5rem 0 0.25rem;
+    }
+    .bridge-device-big-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: calc(2.25 * var(--bridge-text-base, 1rem));
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      padding: 0.5rem 1rem;
+      border: 1px solid var(--bridge-border, #d1d5db);
+      border-radius: var(--bridge-border-radius, 6px);
+      background: var(--bridge-bg, #fff);
+      color: var(--bridge-foreground, #111827);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .bridge-device-address {
+      font-weight: 600;
+      overflow-wrap: anywhere;
+    }
+    .bridge-device-until {
+      text-align: center;
+      color: var(--bridge-muted, #6b7280);
+      font-size: calc(0.875 * var(--bridge-text-base, 1rem));
+      margin: 0 0 1rem;
+    }
+    .bridge-device-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .bridge-device-actions .bridge-btn {
+      flex: 1 1 8rem;
+    }
+    .bridge-device-waiting {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-top: 1rem;
+      color: var(--bridge-muted, #6b7280);
+    }
+    /* TV-like: wider, code and QR code side by side, everything bigger, readable from the sofa. */
+    .bridge-device-sign-in-large [data-bridge-auth-form] {
+      max-width: 56rem;
+      --bridge-text-base: 1.5rem;
+      font-size: 1.5rem;
+      text-align: center;
+    }
+    .bridge-device-sign-in-large .bridge-device-pair {
+      flex-direction: row;
+      justify-content: center;
+      gap: 3rem;
+      margin: 1.5rem 0 1rem;
+    }
+    .bridge-device-sign-in-large .bridge-device-big-code {
+      font-size: 4.5rem;
+      padding: 1rem 2rem;
+    }
+    .bridge-device-sign-in-large .bridge-device-actions {
+      justify-content: center;
+    }
+    .bridge-device-sign-in-large .bridge-device-actions .bridge-btn {
+      flex: 0 0 14rem;
+    }
+  }
+
+/* auth/SecondStepForm */
+  @layer bridge {
+    .bridge-ways {
+      display: grid;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+    .bridge-check {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+      margin: 0 0 0.75rem;
+    }
+    .bridge-key-label {
+      display: block;
+      font-size: 0.8125rem;
+      color: var(--bridge-muted, #6b7280);
+    }
+    .bridge-totp-key {
+      display: block;
+      font-size: 1rem;
+      letter-spacing: 0.05em;
+      word-break: break-all;
+      user-select: all;
+    }
+  }
+
+/* auth/SecuritySettings */
+  @layer bridge {
+    .bridge-security-ways {
+      list-style: none;
+      margin: 0.5rem 0 1rem;
+      padding: 0;
+    }
+    .bridge-security-ways li,
+    .bridge-security-row {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      justify-content: space-between;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid var(--bridge-border, #d1d5db);
+    }
+    .bridge-security-ways li > div {
+      flex: 1;
+    }
+    .bridge-security-ways .bridge-btn,
+    .bridge-security-row .bridge-btn {
+      width: auto;
+    }
+    .bridge-security-meta {
+      font-size: 0.8125rem;
+      color: var(--bridge-muted, #6b7280);
+    }
+    .bridge-security-badge {
+      font-size: 0.75rem;
+      padding: 0.125rem 0.5rem;
+      border-radius: 999px;
+      background: var(--bridge-alert-success-bg, #f0fdf4);
+      color: var(--bridge-alert-success-fg, #166534);
+    }
+    .bridge-security-actions {
+      display: grid;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+    .bridge-security-add {
+      margin-bottom: 1rem;
+    }
+    .bridge-totp-key {
+      display: block;
+      margin-bottom: 0.75rem;
+      word-break: break-all;
+      user-select: all;
+    }
+    .bridge-change-password {
+      margin-top: 1.5rem;
+    }
+  }
+
+/* billing/BridgeBillingRoutes */
+  /* In the `bridge` layer with the stylesheet, so any CSS of the app wins. */
+  @layer bridge {
+    .bridge-billing-page {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      max-width: var(--bridge-billing-page-width, 60rem);
+      margin: 0 auto;
+      padding: var(--bridge-billing-page-padding, 3rem 1rem);
+    }
+  }
+
+/* shared/CodeInput */
+  @layer bridge {
+    .bridge-code-boxes {
+      position: relative;
+      width: calc(var(--bridge-code-length) * 2.75rem + (var(--bridge-code-length) - 1) * 0.5rem);
+      max-width: 100%;
+      height: 3.25rem;
+    }
+    .bridge-code-boxes input {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      font-size: 16px;
+      color: transparent;
+      caret-color: transparent;
+      background: transparent;
+      border: 0;
+      z-index: 1;
+    }
+    .bridge-code-slots {
+      display: grid;
+      grid-template-columns: repeat(var(--bridge-code-length), 1fr);
+      gap: 0.5rem;
+      height: 100%;
+    }
+    .bridge-code-slot {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--bridge-border, #d1d5db);
+      border-radius: var(--bridge-border-radius, 6px);
+      background: var(--bridge-bg, #fff);
+      color: var(--bridge-foreground, #111827);
+      font-size: 1.375rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .bridge-code-boxes input:focus-visible + .bridge-code-slots .bridge-code-slot[data-active='true'] {
+      border-color: var(--bridge-primary, #4f46e5);
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--bridge-primary, #4f46e5) 30%, transparent);
+    }
+    .bridge-code-boxes input[aria-invalid='true'] + .bridge-code-slots .bridge-code-slot {
+      border-color: var(--bridge-alert-error-border, #fca5a5);
+    }
+    .bridge-code-boxes input:disabled + .bridge-code-slots .bridge-code-slot {
+      opacity: 0.6;
+    }
+  }
+
+/* shared/PasswordChecklist */
+  @layer bridge {
+    .bridge-password-rules {
+      margin: 0.25rem 0 0.75rem;
+      font-size: 0.8125rem;
+      color: var(--bridge-muted, #555);
+    }
+    .bridge-password-rules-heading {
+      margin: 0 0 0.25rem;
+    }
+    .bridge-password-rules ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .bridge-password-rules li[data-met='true'] {
+      color: var(--bridge-success, #15803d);
+    }
+  }
+
+/* shared/PasswordHint */
+  @layer bridge {
+    .bridge-password-hint {
+      margin: var(--bridge-field-error-spacing, 0.375rem) 0 0;
+      font-size: calc(0.8125 * var(--bridge-text-base, 1rem));
+      line-height: 1.4;
+      color: var(--bridge-muted, #555);
+    }
+    .bridge-password-hint[data-mode='refuse'] {
+      color: var(--bridge-alert-error-fg);
+    }
+  }
+
+/* shared/QrCode */
+  @layer bridge {
+    .bridge-qr {
+      display: block;
+      margin: 0.5rem 0 0.75rem;
+      border-radius: var(--bridge-border-radius, 6px);
+    }
+  }
+
+/* shared/RecoveryCodes */
+  @layer bridge {
+    .bridge-recovery-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.375rem 1rem;
+      list-style: none;
+      margin: 0.5rem 0 0.75rem;
+      padding: 0.75rem;
+      border: 1px solid var(--bridge-border, #d1d5db);
+      border-radius: var(--bridge-border-radius, 6px);
+      font-size: 0.9375rem;
+    }
+    .bridge-recovery-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+    .bridge-recovery-actions .bridge-btn {
+      width: auto;
+      flex: 1 1 auto;
+    }
+    .bridge-check {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+      margin: 0.5rem 0 0.75rem;
+    }
+  }
