@@ -33,7 +33,7 @@ import { errorMessage } from '../../core/i18n.js';
 import { chooseEmail, emailChosen, firstView, isCodePage, isTvLike, phoneSignInOf, type PhoneSignIn } from '../../core/phone-sign-in.js';
 import { goto } from '../../core/router.js';
 import { authPageAt, type AuthPage } from '../../core/routes.js';
-import { signInOnServer } from '../../core/server-sign-in.js';
+import { hostedInSession, signInOnServer } from '../../core/server-sign-in.js';
 import { useMe, usePageUrl, useSession, useSignedIn } from '../../react/hooks.js';
 import { useTranslator } from '../../react/translator.js';
 import { MyProfile } from '../profile/MyProfile.js';
@@ -86,8 +86,8 @@ export function BridgeAuthRoutes({ frame, heading, messages }: BridgeAuthRoutesP
 	 * hand over to Bridge's hosted page, with no code change. Asked once; an app whose code sets `hosted`, or a page that
 	 * signs in for other apps, decides by its config as before. Null while asked.
 	 */
-	const asks = !config?.hosted && !config?.signInRequests;
-	const [onHosted, setOnHosted] = useState<boolean | null>(asks ? null : false);
+	const asks = !config?.hosted && !config?.signInRequests && !hostedInSession(config?.serverSession ?? null);
+	const [onHosted, setOnHosted] = useState<boolean | null>(asks ? null : hostedInSession(config?.serverSession ?? null));
 	/** Where Bridge's page sends the person back then: the app's return path, which is valid on every address it lists. */
 	const [hostedReturn, setHostedReturn] = useState<string | undefined>(undefined);
 	/**

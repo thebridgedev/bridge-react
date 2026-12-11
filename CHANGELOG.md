@@ -2,6 +2,14 @@
 
 ## [Unreleased]
 
+## [1.0.0-alpha.2] - 2026-12-11
+
+Still on `@nebulr-group/bridge-auth-core` 1.0.0-alpha.37 and built from bridge-svelte 1.0.0-alpha.43. Release branch: v1.0.
+
+### Changed
+
+- **Server session mode signs in on Bridge's hosted page.** With `serverSession`, the sign-in and sign-up pages open Bridge's hosted page on a sign-in the app's server started, whatever the app's "Where users sign in" setting says. Signing in with the app's own forms in this mode waits for Bridge to support it (TBP-1315); the forms' path stays in the package, off, until then.
+
 ### Fixed
 
 - **Server session mode: a protected page the server rendered shows.** On a server render (Next.js) `<BridgeBootstrap>` drew only pages open to everyone; in server session mode the app's server (bridge-nextjs's middleware) has already decided the page by the same rules, so the page it rendered now shows, on the server and as the browser takes it over, until the browser's guard has decided once. Later navigations wait for the guard as before.
