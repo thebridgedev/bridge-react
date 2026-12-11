@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- **Server session mode: a protected page the server rendered shows.** On a server render (Next.js) `<BridgeBootstrap>` drew only pages open to everyone; in server session mode the app's server (bridge-nextjs's middleware) has already decided the page by the same rules, so the page it rendered now shows, on the server and as the browser takes it over, until the browser's guard has decided once. Later navigations wait for the guard as before.
+
 ## [1.0.0-alpha.1] - 2026-12-11
 
 Caught up with `@nebulr-group/bridge-auth-core` **1.0.0-alpha.37** (exact pin; was alpha.35), the server sign-in session (TBP-1320), so `@nebulr-group/bridge-nextjs` loads one copy of auth-core. Still built from bridge-svelte 1.0.0-alpha.43, with the page side of bridge-svelte's server session (TBP-1318, not released there yet) ported. Release branch: v1.0.

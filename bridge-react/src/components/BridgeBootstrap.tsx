@@ -96,6 +96,12 @@ export function BridgeBootstrap({ children, deletionNotice = true, location, nav
 	/** The page (path and query) the guard let show; null until it has. */
 	const [allowed, setAllowed] = useState<string | null>(null);
 	const target = `${here.pathname}${here.search}`;
+	/**
+	 * Server session mode: the app's server decided this page by the same rules before it rendered it (bridge-nextjs's
+	 * middleware), so the page it rendered shows at once, on the server and as the browser takes it over, until the
+	 * guard here has decided once. Never a later page: those wait for the guard as always.
+	 */
+	const [serverPage, setServerPage] = useState<string | null>(config.serverSession === null ? null : target);
 
 	// The guard, on every navigation and whenever it is asked to run again.
 	useEffect(() => {
@@ -103,6 +109,7 @@ export function BridgeBootstrap({ children, deletionNotice = true, location, nav
 		let current = true;
 		void navigation(client, config, currentUrl()).then((outcome) => {
 			if (!current) return;
+			setServerPage(null);
 			if (outcome.type === 'go') {
 				void goto(outcome.to, { replaceState: true });
 				return;
@@ -157,7 +164,7 @@ export function BridgeBootstrap({ children, deletionNotice = true, location, nav
 		};
 	}, [client, config]);
 
-	const shown = allowed === target || showsAtOnce(config, here);
+	const shown = allowed === target || showsAtOnce(config, here) || serverPage === target;
 
 	return (
 		<>
