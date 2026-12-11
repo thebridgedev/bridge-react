@@ -1,6 +1,6 @@
-# Contributing to bridge-react
+# Contributing to bridge-svelte
 
-First off, thank you for considering contributing to bridge-react! It's people like you that make this project great.
+First off, thank you for considering contributing to [Your Project Name]! It's people like you that make this project great.
 
 ## How to Contribute
 
@@ -9,7 +9,7 @@ We follow the "Fork and Pull" model for contributions. Here's a quick rundown of
 1.  **Fork the repository** on GitHub.
 2.  **Clone your fork** to your local machine:
     ```bash
-    git clone https://github.com/your-username/your-repository-name.git
+    git clone [https://github.com/your-username/your-repository-name.git](https://github.com/your-username/your-repository-name.git)
     ```
 3.  **Create a new branch** for your changes. Please use a descriptive name:
     ```bash
