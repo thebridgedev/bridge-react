@@ -1,0 +1,39 @@
+# Test that the packed package installs cleanly with React 18 and with React 19, and its entry loads in Node
+name: Test install
+
+on:
+  pull_request:
+    branches: [main, v1.0]
+  push:
+    branches: [main]
+
+jobs:
+  install-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Build and pack package
+        run: |
+          bun install
+          bun run build:bridge
+          bun run package
+          mv nebulr-group-bridge-react-*.tgz install-test-pkg.tgz
+
+      - name: Install with React 18 and with React 19
+        run: |
+          for major in 18 19; do
+            rm -rf install-test && mkdir -p install-test && cd install-test
+            npm init -y > /dev/null
+            npm install react@^$major react-dom@^$major
+            npm install ../install-test-pkg.tgz
+            node --input-type=module -e "import('@nebulr-group/bridge-react').then((m) => { if (typeof m.BridgeBootstrap !== 'function') process.exit(1); })"
+            cd ..
+            echo "Install with React $major succeeded"
+          done

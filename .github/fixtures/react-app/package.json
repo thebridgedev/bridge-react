@@ -1,0 +1,10 @@
+{
+	"name": "react-app",
+	"private": true,
+	"version": "0.0.0",
+	"type": "module",
+	"scripts": {
+		"build": "tsc --noEmit && vite build",
+		"preview": "vite preview --host 127.0.0.1 --port 4173 --strictPort"
+	}
+}

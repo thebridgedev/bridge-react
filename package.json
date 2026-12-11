@@ -11,6 +11,13 @@
 		"dev": "bun run --filter demo dev",
 		"package": "bun run --filter @nebulr-group/bridge-react package",
 		"check": "bun run --filter @nebulr-group/bridge-react check",
-		"test:unit": "bun run --filter @nebulr-group/bridge-react test:unit"
+		"test:unit": "bun run --filter @nebulr-group/bridge-react test:unit",
+		"test:react18": "bash scripts/test-react.sh 18",
+		"test:react19": "bash scripts/test-react.sh 19",
+		"test:app": "bash scripts/consumer-app.sh 19"
+	},
+	"devDependencies": {
+		"@playwright/test": "1.61.1",
+		"@types/node": "^25.2.2"
 	}
 }

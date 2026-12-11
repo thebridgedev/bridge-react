@@ -1,0 +1,17 @@
+name: PR gate
+
+on:
+  pull_request:
+    branches: [main, v1.0]
+
+permissions:
+  contents: read
+
+jobs:
+  gate:
+    uses: thebridgedev/auth-core/.github/workflows/merge-gate.yml@main
+    with:
+      # bun, no tracked lockfile: prove every pinned version resolves.
+      working-directory: bridge-react
+      install-command: bun install --ignore-scripts
+      setup-bun: true

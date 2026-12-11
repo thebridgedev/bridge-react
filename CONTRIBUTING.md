@@ -1,6 +1,6 @@
-# Contributing to bridge-svelte
+# Contributing to bridge-react
 
-First off, thank you for considering contributing to [Your Project Name]! It's people like you that make this project great.
+First off, thank you for considering contributing to bridge-react! It's people like you that make this project great.
 
 ## How to Contribute
 
@@ -20,7 +20,7 @@ We follow the "Fork and Pull" model for contributions. Here's a quick rundown of
     ```bash
     git push origin feature/my-amazing-feature
     ```
-6.  **Open a Pull Request** from your branch to our `main` branch.
+6.  **Open a Pull Request** from your branch to the release branch (`v1.0` for the 1.0 line).
 
 ## Submitting a Pull Request
 
