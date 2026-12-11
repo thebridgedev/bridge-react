@@ -53,6 +53,10 @@ export function takeEndedReason(): SignedOutReason | null {
 	return reason;
 }
 
+function samePackages(a: ResolvedConfig['packages'], b: ResolvedConfig['packages']): boolean {
+	return a.length === b.length && a.every((p, i) => p.name === b[i]?.name && p.version === b[i]?.version);
+}
+
 /**
  * Makes the page's client, or returns the one already made for the same
  * issuer and storage. A new issuer or storage replaces it.
@@ -62,7 +66,7 @@ export function startClient(config: ResolvedConfig, extra?: Partial<BridgeOption
 	const previous = get(configStore);
 	setAppCopy(config.locale, config.messages);
 	configStore.set(config);
-	if (current !== null && previous?.issuer === config.issuer && previous.storage === config.storage) return current;
+	if (current !== null && previous?.issuer === config.issuer && previous.storage === config.storage && samePackages(previous.packages, config.packages)) return current;
 	current?.destroy();
 	const client = createBridge({
 		issuer: config.issuer,
@@ -82,7 +86,8 @@ export function startClient(config: ResolvedConfig, extra?: Partial<BridgeOption
 		billingReturn: () => (typeof location === 'undefined' ? undefined : `${location.origin}${config.billingBase}`),
 		// Named with auth-core's own in Bridge-Client on every request with the person's token, so the app's
 		// command center shows which packages it runs.
-		packages: [{ name: 'bridge-react', version: VERSION }],
+		// A package built on this one (bridge-nextjs) names itself first: outermost first, then this one, then auth-core.
+		packages: [...config.packages, { name: 'bridge-react', version: VERSION }],
 		...extra,
 	});
 	// A page that signs in for other apps' sign-in requests takes the request from its address, before any form.

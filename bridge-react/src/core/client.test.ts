@@ -297,4 +297,24 @@ describe('the packages the page runs (TBP-868, TBP-1257)', () => {
 		for (const each of withToken) expect(each.headers['bridge-client']).toMatch(new RegExp(`^bridge-react/${VERSION.replace(/\./g, '\\.')} auth-core/\\S+$`));
 		expect(fake.requests.some((each) => each.path.endsWith('/packages-seen'))).toBe(false);
 	});
+
+	it('puts the packages built on bridge-react first in Bridge-Client, outermost first, then bridge-react, then auth-core', async () => {
+		const { fake, client } = setup({ packages: [{ name: 'bridge-nextjs', version: '1.0.0-alpha.0' }] });
+		await client.ready;
+		await client.signIn.start({ email: 'alice@acme.test', password: PASSWORD });
+		await new Promise((resolve) => setTimeout(resolve, 0));
+		const withToken = fake.requests.filter((each) => each.headers['authorization'] !== undefined);
+		expect(withToken.length).toBeGreaterThan(0);
+		const escaped = VERSION.replace(/\./g, '\\.');
+		for (const each of withToken) expect(each.headers['bridge-client']).toMatch(new RegExp(`^bridge-nextjs/1\\.0\\.0-alpha\\.0 bridge-react/${escaped} auth-core/\\S+$`));
+	});
+
+	it('makes the client again when the outer packages change', () => {
+		const { fake, options } = setup();
+		const first = startClient(resolveConfig({ issuer: fake.issuer }, undefined), options);
+		const same = startClient(resolveConfig({ issuer: fake.issuer }, undefined), options);
+		const other = startClient(resolveConfig({ issuer: fake.issuer, packages: [{ name: 'bridge-nextjs', version: '1.0.0-alpha.0' }] }, undefined), options);
+		expect(same).toBe(first);
+		expect(other).not.toBe(first);
+	});
 });

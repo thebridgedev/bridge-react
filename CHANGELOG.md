@@ -4,7 +4,7 @@
 
 ## [1.0.0-alpha.0] - 2026-12-11
 
-The first 1.0 alpha of `@nebulr-group/bridge-react`, built from **bridge-svelte 1.0.0-alpha.43** (caught up with that version) on `@nebulr-group/bridge-auth-core` 1.0.0-alpha.34. Release branch: v1.0 (the `v1` branch is the 0.9 line, which stays on `main` and the `latest` tag).
+The first 1.0 alpha of `@nebulr-group/bridge-react`, built from **bridge-svelte 1.0.0-alpha.43** (caught up with that version) on `@nebulr-group/bridge-auth-core` 1.0.0-alpha.35 (caught up with auth-core alpha.35, exact pin). Release branch: v1.0 (the `v1` branch is the 0.9 line, which stays on `main` and the `latest` tag).
 
 ### Added
 
@@ -13,7 +13,7 @@ The first 1.0 alpha of `@nebulr-group/bridge-react`, built from **bridge-svelte 
 - **`<BridgeAuthRoutes>`** and **`<BridgeBillingRoutes>`** read their page from the address under their base, so one route each (`/auth/*`, `/subscription/*`) serves every page, with any router.
 - **The stores** bridge-svelte has (`session`, `user`, `signedIn`, `workspace`, `workspaces`, `me`, `flags`, `flagsStatus`, `billing`, `plans`, `usage`, `liveStatus`, `entitlements`, `billingGate`, …), with the same values; read one with `useStore(store)` or the hooks `useSession`, `useUser`, `useSignedIn`, `useMe`, `useWorkspace`, `useWorkspaces`, `useBridge`, `useFlag`, `useQuota`.
 - `bridgeFetch`, `requireFlag`, `withRecheck` / `confirmItIsYou`, `logout`, hand-off mode, hosted mode, `storage: 'memory'`: as in bridge-svelte.
-- Every request with the person's token names `bridge-react/<version>` (then auth-core) in `Bridge-Client` (TBP-1257).
+- Every request with the person's token names `bridge-react/<version>` (then auth-core) in `Bridge-Client` (TBP-1257). A package built on bridge-react names itself first with the `packages` setting (`<BridgeBootstrap packages={[{ name, version }]}>`, the same name and shape as auth-core's `createBridge`), so a Next.js app says `bridge-nextjs/<version> bridge-react/<version> auth-core/<version>`.
 - Supported versions: React 18 and 19, tested from the packed package before every publish, with a small Vite app built from it and smoke-tested in Chromium (TBP-825, TBP-741). A test keeps the README's line equal to the peer ranges, and an export test keeps the public names equal to the naming table.
 
 ### Differences from bridge-svelte

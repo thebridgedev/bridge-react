@@ -159,6 +159,13 @@ export interface BridgeConfig {
 	 * app's own forms. The sign-in page sends the browser there, and
 	 * `<auth base>/callback` finishes the sign-in when it comes back.
 	 */
+	/**
+	 * The packages built on this one, outermost first, for the `Bridge-Client` header: a framework package on
+	 * top of bridge-react, such as bridge-nextjs, names itself here, and every request with the person's token says
+	 * `bridge-nextjs/<version> bridge-react/<version> auth-core/<version>`. The same name and shape as auth-core's
+	 * `createBridge({ packages })`. Information only: Bridge never decides on it. Apps leave it out.
+	 */
+	readonly packages?: readonly { readonly name: string; readonly version: string }[];
 	readonly hosted?: {
 		/**
 		 * Where Bridge's page sends the person back: one of the app's registered
@@ -197,6 +204,8 @@ export interface ResolvedConfig {
 	readonly signInRequests: boolean;
 	readonly linkAddress: string | undefined;
 	readonly hosted: { readonly redirectUri?: string; readonly linkAddress?: string } | null;
+	/** The packages built on this one, outermost first (bridge-react itself is not among them). */
+	readonly packages: readonly { readonly name: string; readonly version: string }[];
 }
 
 /** A path without a trailing slash, `''` for the root. */
@@ -273,5 +282,6 @@ export function resolveConfig(config: BridgeConfig, envIssuer: string | undefine
 		signInRequests: config.handoff?.requests === true,
 		linkAddress: config.linkAddress,
 		hosted: config.hosted ?? null,
+		packages: config.packages ?? [],
 	};
 }
