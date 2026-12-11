@@ -2,6 +2,14 @@
 
 ## [Unreleased]
 
+## [1.0.0-alpha.1] - 2026-12-11
+
+Caught up with `@nebulr-group/bridge-auth-core` **1.0.0-alpha.37** (exact pin; was alpha.35), the server sign-in session (TBP-1320), so `@nebulr-group/bridge-nextjs` loads one copy of auth-core. Still built from bridge-svelte 1.0.0-alpha.43, with the page side of bridge-svelte's server session (TBP-1318, not released there yet) ported. Release branch: v1.0.
+
+### Added
+
+- **`<BridgeBootstrap serverSession>`**: for an app whose server holds the sign-in session (`@nebulr-group/bridge-nextjs`, or a server of your own on `@nebulr-group/bridge-auth-core/server`). `true` for the routes at `/auth/session`, or the path the server's `session.base` names; passed on to auth-core's `createBridge({ serverSession })` under the same name. The page then takes only 5-minute access tokens from its server's token route and keeps nothing in the browser's storage; the sign-in and sign-up pages start the sign-in on the server (`<base>/start`) and sign in on its request, or open Bridge's hosted page on it, so the server trades the code. "Sign in with your phone" is not offered in this mode (its code would sign in the page, not the server). Off by default: apps without a server session work as before. Names proposed for the server session (TBP-1320, approved by the lead and the owner's batch), may change before beta.
+
 ## [1.0.0-alpha.0] - 2026-12-11
 
 The first 1.0 alpha of `@nebulr-group/bridge-react`, built from **bridge-svelte 1.0.0-alpha.43** (caught up with that version) on `@nebulr-group/bridge-auth-core` 1.0.0-alpha.35 (caught up with auth-core alpha.35, exact pin). Release branch: v1.0 (the `v1` branch is the 0.9 line, which stays on `main` and the `latest` tag).

@@ -26,12 +26,14 @@
  *   4. Headless: build on `getBridge()`.
  */
 import { readReturnTo, signInPlaceOf, signsInOnHostedPage, withReturnTo } from '@nebulr-group/bridge-auth-core';
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { getBridge, peekConfig } from '../../core/client.js';
 import type { BridgeMessages } from '../../core/config.js';
+import { errorMessage } from '../../core/i18n.js';
 import { chooseEmail, emailChosen, firstView, isCodePage, isTvLike, phoneSignInOf, type PhoneSignIn } from '../../core/phone-sign-in.js';
 import { goto } from '../../core/router.js';
 import { authPageAt, type AuthPage } from '../../core/routes.js';
+import { signInOnServer } from '../../core/server-sign-in.js';
 import { useMe, usePageUrl, useSession, useSignedIn } from '../../react/hooks.js';
 import { useTranslator } from '../../react/translator.js';
 import { MyProfile } from '../profile/MyProfile.js';
@@ -92,7 +94,7 @@ export function BridgeAuthRoutes({ frame, heading, messages }: BridgeAuthRoutesP
 	 * How the app shows "Sign in with your phone" (TBP-1216), null when it has it off; undefined while asked. A page that
 	 * signs in for other apps' requests (Bridge's hosted page) never offers it: the code would sign in this page, not the app.
 	 */
-	const [phone, setPhone] = useState<PhoneSignIn | null | undefined>(config?.signInRequests ? null : undefined);
+	const [phone, setPhone] = useState<PhoneSignIn | null | undefined>(config?.signInRequests || config?.serverSession ? null : undefined);
 	const [tvLike, setTvLike] = useState(false);
 	const [usesEmail, setUsesEmail] = useState(emailChosen());
 
@@ -104,7 +106,8 @@ export function BridgeAuthRoutes({ frame, heading, messages }: BridgeAuthRoutesP
 			.signIn.options()
 			.then((found) => {
 				if (!alive) return;
-				setPhone(phoneSignInOf(found));
+				// In server session mode the phone's code would sign in this page, not the app's server: not offered.
+				setPhone(config?.serverSession ? null : phoneSignInOf(found));
 				if (!asks) return;
 				const place = signInPlaceOf(found);
 				if (place !== null) setHostedReturn(new URL(place.returnPath, location.origin).toString());
@@ -142,6 +145,24 @@ export function BridgeAuthRoutes({ frame, heading, messages }: BridgeAuthRoutesP
 		const authBase = config?.authBase ?? '/auth';
 		void goto(withReturnTo(`${authBase}/sign-in`, `${url.pathname}${url.search}`, config?.returnToParam), { replaceState: true });
 	}, [current, session.status, signedIn]);
+
+	/**
+	 * Server session mode: the app's server starts the sign-in, and the forms sign in on its request, so a finished
+	 * sign-in goes to the server's callback with the code. 'ready' once the request is in use; a message when it could
+	 * not start.
+	 */
+	const serverBase = config?.serverSession ?? null;
+	const [serverRequest, setServerRequest] = useState<'starting' | 'ready' | { failed: string }>(serverBase === null ? 'ready' : 'starting');
+	// One page view starts one sign-in, not one per render or effect run.
+	const serverStarted = useRef(false);
+	useEffect(() => {
+		if (serverBase === null || serverRequest !== 'starting' || (current !== 'sign-in' && current !== 'sign-up') || onHosted !== false || config?.hosted) return;
+		if (serverStarted.current) return;
+		serverStarted.current = true;
+		signInOnServer(getBridge(), serverBase, readReturnTo(currentHref(), config?.returnToParam) ?? config?.afterSignIn ?? '/')
+			.then(() => setServerRequest('ready'))
+			.catch((error: unknown) => setServerRequest({ failed: errorMessage(error, t, 'error.unavailable') }));
+	}, [serverBase, serverRequest, current, onHosted]);
 
 	function afterSwitch() {
 		void goto(readReturnTo(currentHref(), config?.returnToParam) ?? config?.afterSignIn ?? '/', { invalidateAll: true });
@@ -185,6 +206,14 @@ export function BridgeAuthRoutes({ frame, heading, messages }: BridgeAuthRoutesP
 		}
 		if (p === 'sign-in' && config?.hosted) return <HostedSignIn headingSnippet={pageHeading} messages={messages} />;
 		if ((p === 'sign-in' || p === 'sign-up') && onHosted) return <HostedSignIn headingSnippet={pageHeading} messages={messages} page={p} redirectUri={hostedReturn} />;
+		if ((p === 'sign-in' || p === 'sign-up') && serverRequest !== 'ready') {
+			if (serverRequest === 'starting') return SETTLING;
+			return (
+				<AuthFormWrapper heading={t('login.heading')} headingSnippet={pageHeading} data-bridge-server-sign-in="failed">
+					<Alert variant="error">{serverRequest.failed}</Alert>
+				</AuthFormWrapper>
+			);
+		}
 		if (p === 'sign-in') return <SignInForm headingSnippet={pageHeading} messages={messages} />;
 		if (p === 'callback') return <HostedCallback headingSnippet={pageHeading} messages={messages} />;
 		if (p === 'sign-up') return <SignUpForm headingSnippet={pageHeading} messages={messages} />;

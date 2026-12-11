@@ -45,7 +45,7 @@ function App() {
 }
 ```
 
-`<BridgeBootstrap>` takes the same settings as bridge-svelte's `bridgeBootstrap(config)`, as props: `issuer`, `rules` (`match`, `public`, `featureFlag`, `redirectTo`), `defaultAccess`, `auth`, `billing`, `flags`, `locale`, `messages`, `storage`, `hosted`, … Every page no rule marks `public` needs a signed-in person; a rule's `featureFlag` gates a page on a flag. Pass your router's `location` and `navigate` so it sees every navigation Bridge makes; without them the browser's history is used.
+`<BridgeBootstrap>` takes the same settings as bridge-svelte's `bridgeBootstrap(config)`, as props: `issuer`, `rules` (`match`, `public`, `featureFlag`, `redirectTo`), `defaultAccess`, `auth`, `billing`, `flags`, `locale`, `messages`, `storage`, `hosted`, `serverSession`, … Every page no rule marks `public` needs a signed-in person; a rule's `featureFlag` gates a page on a flag. Pass your router's `location` and `navigate` so it sees every navigation Bridge makes; without them the browser's history is used. `serverSession` (`true`, or the path of the server's session routes) is for an app whose server holds the sign-in session, such as a Next.js app with `@nebulr-group/bridge-nextjs`: the page then takes only 5-minute access tokens from its server, and sign-in starts there.
 
 In your app's settings in Bridge, add your app's address as a browser address and `https://<your app>/auth` as its email-links address. See the [Quickstart](https://github.com/thebridgedev/bridge-react/blob/v1.0/learning/quickstart/quickstart.md).
 

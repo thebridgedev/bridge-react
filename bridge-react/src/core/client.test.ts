@@ -318,3 +318,37 @@ describe('the packages the page runs (TBP-868, TBP-1257)', () => {
 		expect(other).not.toBe(first);
 	});
 });
+
+describe('server session mode (serverSession, passed on to auth-core)', () => {
+	function serverSetup(serverSession: boolean | string, answer: (path: string) => Response) {
+		const fake = createFakeIssuer();
+		const paths: string[] = [];
+		const fetchFn = (async (input: RequestInfo | URL, init?: RequestInit) => {
+			const url = typeof input === 'string' ? input : input instanceof URL ? input.toString() : input.url;
+			if (url.startsWith('/')) {
+				paths.push(url);
+				return answer(url);
+			}
+			return fake.fetch(input, init);
+		}) as typeof fetch;
+		const options = { fetch: fetchFn, storage: memoryStorage(), autoRefresh: false, locks: null, tabChannel: null, live: false as const };
+		const client = startClient(resolveConfig({ issuer: fake.issuer, serverSession }, undefined), options);
+		return { client, paths, fake, options };
+	}
+
+	it("takes the page's access token from the app server's token route, not from Bridge", async () => {
+		const { client, paths, fake } = serverSetup(true, () => Response.json({ code: 'unauthenticated', message: 'No session.' }, { status: 401 }));
+		await client.ready;
+		expect(paths).toEqual(['/auth/session/token']);
+		expect(get(session)).toEqual({ status: 'signed-out', reason: 'never-signed-in' });
+		expect(fake.requests.some((each) => each.path.endsWith('/token'))).toBe(false);
+	});
+
+	it('uses the path the server names, and makes the client again when the setting changes', async () => {
+		const { client, paths, fake, options } = serverSetup('/account/session', () => Response.json({ code: 'unauthenticated' }, { status: 401 }));
+		await client.ready;
+		expect(paths).toEqual(['/account/session/token']);
+		expect(startClient(resolveConfig({ issuer: fake.issuer, serverSession: '/account/session' }, undefined), options)).toBe(client);
+		expect(startClient(resolveConfig({ issuer: fake.issuer }, undefined), options)).not.toBe(client);
+	});
+});

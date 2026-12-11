@@ -2,12 +2,13 @@
  * Hosted mode (`hosted` in the settings), the sign-in page: starts a sign-in request at Bridge and sends the browser to
  * the page Bridge hosts for the app. `HostedCallback` finishes it when the person comes back.
  */
-import { readReturnTo, stashReturnTo } from '@nebulr-group/bridge-auth-core';
+import { BridgeError, readReturnTo, stashReturnTo } from '@nebulr-group/bridge-auth-core';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { getBridge, peekConfig } from '../../core/client.js';
 import type { BridgeMessages } from '../../core/config.js';
 import { errorMessage } from '../../core/i18n.js';
 import { leaveFor } from '../../core/leave.js';
+import { hostedPageOn, startServerSignIn } from '../../core/server-sign-in.js';
 import { currentUrl } from '../../core/router.js';
 import { useMountOnce } from '../../react/once.js';
 import { useTranslator } from '../../react/translator.js';
@@ -34,6 +35,14 @@ export function HostedSignIn({ headingSnippet, messages, page: form = 'sign-in',
 
 	useMountOnce(async () => {
 		try {
+			// Server session mode: the app's server starts the sign-in on Bridge's page and finishes it at its callback.
+			if (config?.serverSession) {
+				const started = await startServerSignIn(config.serverSession, readReturnTo(currentUrl().href, config.returnToParam) ?? config.afterSignIn);
+				const to = hostedPageOn(started, form);
+				if (to === null) throw new BridgeError('misconfigured', 'Bridge lists no hosted sign-in page for this app.');
+				stopLeaving.current = leaveFor(to);
+				return;
+			}
 			const hosted = config?.hosted ?? {};
 			const redirectUri = given ?? hosted.redirectUri ?? new URL(`${config?.authBase ?? '/auth'}/callback`, location.origin).toString();
 			// Where to go once signed in survives the trip to Bridge's page, in this tab.
