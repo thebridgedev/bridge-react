@@ -2,6 +2,14 @@
 
 ## [Unreleased]
 
+## [1.0.0-alpha.4] - 2026-12-11
+
+Still on `@nebulr-group/bridge-auth-core` 1.0.0-alpha.37 and built from bridge-svelte 1.0.0-alpha.43. Release branch: v1.0.
+
+### Fixed
+
+- **Server session mode: the sign-in and billing pages render on the server for the page's own address.** A server render (Next.js) of `<BridgeAuthRoutes>`, `<SignInForm>` and `<BridgeBillingRoutes>` read the package's address store, which on a server never holds the page (it is shared between requests), so it drew nothing for `/auth/sign-in` and the browser's first render drew the form: React's hydration error #418. They now read the router's `location` that `<BridgeBootstrap>` was given. Found by bridge-nextjs's packed-package app (TBP-1190).
+
 ## [1.0.0-alpha.3] - 2026-12-11
 
 Still on `@nebulr-group/bridge-auth-core` 1.0.0-alpha.37 and built from bridge-svelte 1.0.0-alpha.43. Release branch: v1.0.

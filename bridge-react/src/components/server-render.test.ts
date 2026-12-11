@@ -6,6 +6,7 @@ import { describe, expect, it } from 'vitest';
 import { createElement } from 'react';
 import { renderToString } from 'react-dom/server';
 import { BridgeBootstrap } from './BridgeBootstrap.js';
+import { BridgeAuthRoutes } from './auth/BridgeAuthRoutes.js';
 
 const ISSUER = 'https://bridge.test/identity-access/apps/app-acme';
 const page = (pathname: string, serverSession?: boolean) =>
@@ -26,5 +27,16 @@ describe('<BridgeBootstrap> on the server', () => {
 	it('renders the protected page in server session mode: the server already decided it', () => {
 		expect(page('/account', true)).toContain('the page');
 		expect(page('/', true)).toContain('the page');
+	});
+
+	it("renders the sign-in pages for the router's address, as the browser's first render does (no hydration mismatch)", () => {
+		const html = renderToString(
+			createElement(
+				BridgeBootstrap,
+				{ issuer: ISSUER, rules: [{ match: '/', public: true }], serverSession: true, location: { pathname: '/auth/sign-in', search: '?redirectUri=%2Faccount', hash: '' } },
+				createElement(BridgeAuthRoutes),
+			),
+		);
+		expect(html).toContain('data-bridge-auth-route="sign-in"');
 	});
 });

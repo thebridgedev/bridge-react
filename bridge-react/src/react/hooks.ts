@@ -4,10 +4,11 @@
  * safe before `<BridgeBootstrap>` has made the client: it gives the empty value, then the real one.
  */
 import type { Bridge, FlagReason, Me, MyWorkspace, SessionState, SessionUser } from '@nebulr-group/bridge-auth-core';
-import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
+import { useContext, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { bridgeClient } from '../core/client.js';
 import { currentLocation, currentUrl, type BridgeLocation } from '../core/router.js';
 import { flagReason, flag } from '../core/flags.js';
+import { ServerPageLocation } from './page-location.js';
 import { noteSession, quotaStore, readState, trackingOf, type QuotaHandle, type QuotaState } from '../core/quota.js';
 import type { Readable } from '../core/store.js';
 import { me, session, signedIn, user, workspace, workspaces, type Resource } from '../core/stores.js';
@@ -143,5 +144,10 @@ export function useQuota(metric: string): QuotaHandle {
 /** The address the package reads (the app router's, else the browser's), as a URL. Internal. */
 export function usePageUrl(): URL {
 	const here: BridgeLocation = useStore(currentLocation);
-	return useMemo(() => currentUrl(), [here]);
+	// A server render reads the page's address from <BridgeBootstrap>, as the browser's first render reads it from the store.
+	const given = useContext(ServerPageLocation);
+	return useMemo(
+		() => (typeof window === 'undefined' && given !== null ? new URL(`${given.pathname}${given.search}${given.hash}`, 'http://localhost') : currentUrl()),
+		[here, given],
+	);
 }

@@ -32,6 +32,7 @@ import { currentLocation, currentUrl, goto, guardRequests, invalidate, setRouter
 import { authPageAt } from '../core/routes.js';
 import { closeUpgrade, upgradeRequest } from '../core/upgrade.js';
 import { useStore } from '../react/hooks.js';
+import { ServerPageLocation } from '../react/page-location.js';
 import { RecheckDialog } from './auth/RecheckDialog.js';
 import { UpgradeDialog } from './billing/UpgradeDialog.js';
 import { WorkspaceDeletionNotice } from './WorkspaceDeletionNotice.js';
@@ -169,7 +170,8 @@ export function BridgeBootstrap({ children, deletionNotice = true, location, nav
 	return (
 		<>
 			{deletionNotice ? <WorkspaceDeletionNotice /> : null}
-			{shown ? children : null}
+			{/* The page's address for the server render of its components (sign-in, billing pages): the router's, never the store's. */}
+			<ServerPageLocation.Provider value={typeof window === 'undefined' && location !== undefined ? here : null}>{shown ? children : null}</ServerPageLocation.Provider>
 			{client !== null ? <BridgeOverlays client={client} /> : null}
 		</>
 	);
