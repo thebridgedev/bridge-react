@@ -13,7 +13,7 @@
       "name": "@nebulr-group/bridge-react",
       "version": "1.0.0-alpha.0",
       "dependencies": {
-        "@nebulr-group/bridge-auth-core": "1.0.0-alpha.34",
+        "@nebulr-group/bridge-auth-core": "1.0.0-alpha.35",
         "@zxcvbn-ts/core": "3.0.4",
         "@zxcvbn-ts/language-common": "3.0.4",
         "country-flag-icons": "^1.6.20",
@@ -167,7 +167,7 @@
 
     "@jridgewell/trace-mapping": ["@jridgewell/trace-mapping@0.3.31", "", { "dependencies": { "@jridgewell/resolve-uri": "^3.1.0", "@jridgewell/sourcemap-codec": "^1.4.14" } }, "sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw=="],
 
-    "@nebulr-group/bridge-auth-core": ["@nebulr-group/bridge-auth-core@1.0.0-alpha.34", "", { "dependencies": { "@simplewebauthn/browser": "13.3.0", "jose": "^6.2.3" } }, "sha512-YfrUpoippoRLpVuiLju5/FHPHqpFLvRAuQxA5FbqXBB730tXiOlS6jN9Dw42HLWcnSYMBaw3pW8Yq4y/Lz62cg=="],
+    "@nebulr-group/bridge-auth-core": ["@nebulr-group/bridge-auth-core@1.0.0-alpha.35", "", { "dependencies": { "@simplewebauthn/browser": "13.3.0", "jose": "^6.2.3" } }, "sha512-ZLiqx4QpzIWeQfKeLqDFAhWZub/2/8ZlbueEh+akO4bY8okkxuv4qDcgU1p5mlMQ8NmygR8suwsAWzA3IEbbrw=="],
 
     "@nebulr-group/bridge-react": ["@nebulr-group/bridge-react@workspace:bridge-react"],
 
