@@ -1,0 +1,22 @@
+# Nightly (TBP-1341): the app from the packed package, made by the framework's own starter (npm create vite, react-ts)
+# on React 18 and 19, so a change in what a fresh React app looks like is found the next morning, not by a developer.
+name: Starter app nightly
+
+on:
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  app:
+    name: App from the packed package
+    strategy:
+      fail-fast: false
+      matrix:
+        react: ['18', '19']
+    uses: ./.github/workflows/consumer-app.yml
+    with:
+      framework-version: ${{ matrix.react }}
