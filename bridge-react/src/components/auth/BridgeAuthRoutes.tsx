@@ -25,7 +25,7 @@
  *   3. To own one page, give it its own route (`/auth/sign-in`) before this one: the other pages keep working.
  *   4. Headless: build on `getBridge()`.
  */
-import { readReturnTo, signInPlaceOf, signsInOnHostedPage, withReturnTo } from '@nebulr-group/bridge-auth-core';
+import { readReturnTo, signInPlaceOf, signsInOnHostedPage, withReturnTo, type SignInMismatch } from '@nebulr-group/bridge-auth-core';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { getBridge } from '../../core/client.js';
 import type { BridgeMessages } from '../../core/config.js';
@@ -34,6 +34,7 @@ import { chooseEmail, emailChosen, firstView, isCodePage, isTvLike, phoneSignInO
 import { goto } from '../../core/router.js';
 import { authPageAt, type AuthPage } from '../../core/routes.js';
 import { signInOnServer } from '../../core/server-sign-in.js';
+import { mismatchBlocks, mismatchOf, mismatchText, warnMismatch } from '../../core/sign-in-mismatch.js';
 import { useConfig, useMe, usePageUrl, useSession, useSignedIn } from '../../react/hooks.js';
 import { useTranslator } from '../../react/translator.js';
 import { MyProfile } from '../profile/MyProfile.js';
@@ -97,10 +98,19 @@ export function BridgeAuthRoutes({ frame, heading, messages }: BridgeAuthRoutesP
 	const [phone, setPhone] = useState<PhoneSignIn | null | undefined>(config?.signInRequests || config?.serverSession ? null : undefined);
 	const [tvLike, setTvLike] = useState(false);
 	const [usesEmail, setUsesEmail] = useState(emailChosen());
+	/**
+	 * Whether the app's "Users sign in" setting and this code disagree (one console warning either way). A hosted page
+	 * that is off: the sign-in pages say so instead of handing over to it (the developer's message in development,
+	 * "Sign-in isn't set up yet." otherwise). The code's `hosted` while the app signs in on its own pages: the developer's
+	 * message in development; in production the page hands over as before. Undefined while asked; never on a page that
+	 * signs in for other apps.
+	 */
+	const checksSetting = !config?.signInRequests;
+	const [mismatch, setMismatch] = useState<SignInMismatch | null | undefined>(checksSetting ? undefined : null);
 
 	useEffect(() => {
 		setTvLike(isTvLike());
-		if (!asks && phone === null) return;
+		if (!asks && phone === null && !checksSetting) return;
 		let alive = true;
 		getBridge()
 			.signIn.options()
@@ -108,6 +118,11 @@ export function BridgeAuthRoutes({ frame, heading, messages }: BridgeAuthRoutesP
 				if (!alive) return;
 				// In server session mode the phone's code would sign in this page, not the app's server: not offered.
 				setPhone(config?.serverSession ? null : phoneSignInOf(found));
+				if (checksSetting) {
+					const disagree = mismatchOf(found, config?.hosted);
+					setMismatch(disagree);
+					if (disagree !== null) warnMismatch(disagree);
+				}
 				if (!asks) return;
 				const place = signInPlaceOf(found);
 				if (place !== null) setHostedReturn(new URL(place.returnPath, location.origin).toString());
@@ -117,6 +132,7 @@ export function BridgeAuthRoutes({ frame, heading, messages }: BridgeAuthRoutesP
 				if (!alive) return;
 				setPhone(null);
 				setOnHosted(false);
+				setMismatch(null);
 			});
 		return () => {
 			alive = false;
@@ -171,8 +187,17 @@ export function BridgeAuthRoutes({ frame, heading, messages }: BridgeAuthRoutesP
 	function body(p: AuthPage): ReactNode {
 		// A heading of the app's replaces the form's own also when it draws nothing.
 		const pageHeading = heading ? <>{heading(p)}</> : undefined;
-		if (((p === 'sign-in' || p === 'sign-up') && onHosted === null) || ((p === 'phone' || (p === 'sign-in' && (config?.hosted || onHosted))) && phone === undefined)) {
+		if (((p === 'sign-in' || p === 'sign-up') && (onHosted === null || mismatch === undefined)) || ((p === 'phone' || (p === 'sign-in' && (config?.hosted || onHosted))) && phone === undefined)) {
 			return SETTLING;
+		}
+		// Whether this page hands over to Bridge's hosted page, as the branches below decide.
+		const handsOver = p === 'sign-in' ? Boolean(config?.hosted || onHosted) : p === 'sign-up' && Boolean(onHosted);
+		if (mismatch && mismatchBlocks(mismatch, handsOver)) {
+			return (
+				<AuthFormWrapper heading={t('login.heading')} headingSnippet={pageHeading} data-bridge-sign-in-mismatch={mismatch}>
+					<Alert variant="error">{mismatchText(mismatch, t)}</Alert>
+				</AuthFormWrapper>
+			);
 		}
 		if (p === 'phone') {
 			if (phone === null) {
