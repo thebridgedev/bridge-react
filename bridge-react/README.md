@@ -12,6 +12,7 @@
 
 ```sh
 npm install @nebulr-group/bridge-react@alpha
+npm install react-router   # only for the example below; any router, or none, works
 ```
 
 ## The whole integration
@@ -25,6 +26,7 @@ VITE_BRIDGE_ISSUER=https://…/identity-access/apps/<your app id>
 // src/main.tsx (React Router shown; any router, or none, works)
 import '@nebulr-group/bridge-react/styles';
 import { BridgeAuthRoutes, BridgeBootstrap } from '@nebulr-group/bridge-react';
+import { createRoot } from 'react-dom/client';
 import { BrowserRouter, Route, Routes, useLocation, useNavigate } from 'react-router';
 
 function App() {
@@ -43,7 +45,16 @@ function App() {
     </BridgeBootstrap>
   );
 }
+
+// useLocation and useNavigate need the router around App
+createRoot(document.getElementById('root')!).render(
+  <BrowserRouter>
+    <App />
+  </BrowserRouter>,
+);
 ```
+
+`Home` and `Reports` stand for your own pages. Without a router, leave out `location` and `navigate`: Bridge then uses the browser's history, and `<BridgeAuthRoutes />` goes on the page your app serves at `/auth/*`.
 
 `<BridgeBootstrap>` takes the same settings as bridge-svelte's `bridgeBootstrap(config)`, as props: `issuer`, `rules` (`match`, `public`, `featureFlag`, `redirectTo`), `defaultAccess`, `auth`, `billing`, `flags`, `locale`, `messages`, `storage`, `hosted`, `serverSession`, … Every page no rule marks `public` needs a signed-in person; a rule's `featureFlag` gates a page on a flag. Pass your router's `location` and `navigate` so it sees every navigation Bridge makes; without them the browser's history is used. `serverSession` (`true`, or the path of the server's session routes) is for an app whose server holds the sign-in session, such as a Next.js app with `@nebulr-group/bridge-nextjs`: the page then takes only 5-minute access tokens from its server, and sign-in starts there.
 
