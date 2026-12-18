@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+Caught up with lead version `@nebulr-group/bridge-svelte` 1.0.0-alpha.45 plus its sign-in mismatch message (TBP-1354, bridge-svelte#133, unreleased). Needs `@nebulr-group/bridge-auth-core`'s next alpha (`signInMismatch`).
+
+### Added
+
+- **A clear message when the app's sign-in setting and the code disagree (TBP-1354), as in bridge-svelte.** When the app is set to sign people in on Bridge's hosted page but that page is off for it (and the code shows the pages in the app), the sign-in and sign-up pages say: "This app is set to sign people in on Bridge's hosted page, but that page is off for it, and this project shows the sign-in pages in the app. Change Your app → Users sign in → In your app." When the app is set to sign people in on its own pages but the code passes `hosted`, the sign-in page says: "This app is set to sign people in on your own pages, but this project sends them to Bridge's hosted page. Change Your app → Users sign in → On Bridge's pages, or remove `hosted` from the code." The full message shows in development (Vite's `import.meta.env.DEV`, else `process.env.NODE_ENV === 'development'` as Next.js sets it; Bridge's options carry no app mode); everyone else sees only "Sign-in isn't set up yet." Every mode logs one console warning per page load. Nobody is sent to another page than the setting says; unknown (an older Bridge, an app from before the setting) stays as before. New message keys `login.notSetUp`, `login.mismatch.hostedPageOff`, `login.mismatch.codeUsesHosted`, in all twelve languages. With `hosted` in the code, the sign-in page now reads the options before it hands over to Bridge's page (in server session mode it used to hand over at once; the first render, on the server too, is the waiting spinner).
+
 ## [1.0.0-alpha.5] - 2026-12-11
 
 Still on `@nebulr-group/bridge-auth-core` 1.0.0-alpha.37 and built from bridge-svelte 1.0.0-alpha.43. Release branch: v1.0.

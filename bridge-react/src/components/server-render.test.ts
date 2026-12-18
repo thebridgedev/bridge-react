@@ -49,7 +49,9 @@ describe('<BridgeBootstrap> on the server', () => {
 			),
 		);
 		expect(html).toContain('data-bridge-auth-route="sign-in"');
-		// <HostedSignIn> starting, as the browser's first render draws it; not the settings-less spinner.
-		expect(html).toContain('data-bridge-hosted="starting"');
+		// Waiting for the sign-in options, as the browser's first render does: the app's "Users sign in" setting may
+		// disagree with `hosted` (TBP-1354), so nothing hands over to Bridge's page before they are read.
+		expect(html).toContain('data-bridge-auth-settling');
+		expect(html).not.toContain('data-bridge-hosted="starting"');
 	});
 });
