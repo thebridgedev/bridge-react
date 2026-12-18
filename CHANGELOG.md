@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+## [1.0.0-alpha.7] - 2026-12-18
+
+On `@nebulr-group/bridge-auth-core` 1.0.0-alpha.39 (was 1.0.0-alpha.38): no change in this package; auth-core's server sign-in session now says what to fix when Bridge refuses a sign-in request (TBP-1355), which `@nebulr-group/bridge-nextjs` uses. Lead version unchanged.
+
 ## [1.0.0-alpha.6] - 2026-12-18
 
 Caught up with lead version `@nebulr-group/bridge-svelte` 1.0.0-alpha.45 plus its sign-in mismatch message (TBP-1354, bridge-svelte#133, unreleased). On `@nebulr-group/bridge-auth-core` 1.0.0-alpha.38 (was 1.0.0-alpha.37): `signInMismatch` (TBP-1354).
