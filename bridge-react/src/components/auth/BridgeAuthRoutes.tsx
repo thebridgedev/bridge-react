@@ -34,7 +34,7 @@ import { chooseEmail, emailChosen, firstView, isCodePage, isTvLike, phoneSignInO
 import { goto } from '../../core/router.js';
 import { authPageAt, type AuthPage } from '../../core/routes.js';
 import { signInOnServer } from '../../core/server-sign-in.js';
-import { mismatchOf, mismatchText, warnMismatch } from '../../core/sign-in-mismatch.js';
+import { mismatchBlocks, mismatchOf, mismatchText, warnMismatch } from '../../core/sign-in-mismatch.js';
 import { useConfig, useMe, usePageUrl, useSession, useSignedIn } from '../../react/hooks.js';
 import { useTranslator } from '../../react/translator.js';
 import { MyProfile } from '../profile/MyProfile.js';
@@ -99,9 +99,11 @@ export function BridgeAuthRoutes({ frame, heading, messages }: BridgeAuthRoutesP
 	const [tvLike, setTvLike] = useState(false);
 	const [usesEmail, setUsesEmail] = useState(emailChosen());
 	/**
-	 * Whether the app's "Users sign in" setting and this code disagree: then the sign-in page says so (the developer's
-	 * message in development, "Sign-in isn't set up yet." otherwise) instead of handing over to a page that cannot sign
-	 * anyone in. Undefined while asked; never on a page that signs in for other apps.
+	 * Whether the app's "Users sign in" setting and this code disagree (one console warning either way). A hosted page
+	 * that is off: the sign-in pages say so instead of handing over to it (the developer's message in development,
+	 * "Sign-in isn't set up yet." otherwise). The code's `hosted` while the app signs in on its own pages: the developer's
+	 * message in development; in production the page hands over as before. Undefined while asked; never on a page that
+	 * signs in for other apps.
 	 */
 	const checksSetting = !config?.signInRequests;
 	const [mismatch, setMismatch] = useState<SignInMismatch | null | undefined>(checksSetting ? undefined : null);
@@ -188,7 +190,9 @@ export function BridgeAuthRoutes({ frame, heading, messages }: BridgeAuthRoutesP
 		if (((p === 'sign-in' || p === 'sign-up') && (onHosted === null || mismatch === undefined)) || ((p === 'phone' || (p === 'sign-in' && (config?.hosted || onHosted))) && phone === undefined)) {
 			return SETTLING;
 		}
-		if ((p === 'sign-in' && mismatch) || (p === 'sign-up' && mismatch === 'hosted-page-off')) {
+		// Whether this page hands over to Bridge's hosted page, as the branches below decide.
+		const handsOver = p === 'sign-in' ? Boolean(config?.hosted || onHosted) : p === 'sign-up' && Boolean(onHosted);
+		if (mismatch && mismatchBlocks(mismatch, handsOver)) {
 			return (
 				<AuthFormWrapper heading={t('login.heading')} headingSnippet={pageHeading} data-bridge-sign-in-mismatch={mismatch}>
 					<Alert variant="error">{mismatchText(mismatch, t)}</Alert>
