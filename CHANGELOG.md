@@ -2,6 +2,15 @@
 
 ## [Unreleased]
 
+## [1.0.0-alpha.8] - 2026-12-21
+
+Caught up with lead `@nebulr-group/bridge-svelte` 1.0.0-alpha.47 (its real-starter test and README fix, TBP-1341). On `@nebulr-group/bridge-auth-core` 1.0.0-alpha.39 (unchanged). No change in this package's code (TBP-1360).
+
+### Fixed
+
+- **The README's example runs as written.** It uses React Router but never said to install it, and it left out the `<BrowserRouter>` around `App` and the `createRoot(…).render(…)` call that `useLocation` and `useNavigate` need. The README now says `npm install react-router` (only for the example; any router, or none, works), shows the router around `App`, and says what to leave out without a router.
+- **Tested on an app made by Vite's own starter (TBP-1341).** The packed-package test app is now made by `create-vite` with the `react-ts` template on React 18 and 19, without prompts and with one retry, plus the README's files only, on every pull request, before every publish and nightly. It replaces the hand-written app.
+
 ## [1.0.0-alpha.7] - 2026-12-18
 
 On `@nebulr-group/bridge-auth-core` 1.0.0-alpha.39 (was 1.0.0-alpha.38): no change in this package; auth-core's server sign-in session now says what to fix when Bridge refuses a sign-in request (TBP-1355), which `@nebulr-group/bridge-nextjs` uses. Lead version unchanged.
