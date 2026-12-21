@@ -1,11 +1,12 @@
+// The README's src/main.tsx, over the starter's (which keeps its own index.css): React Router, <BridgeBootstrap> with
+// the issuer from VITE_BRIDGE_ISSUER in .env, the router's location and navigate, one public page; everything else
+// needs a sign-in. /auth/* is <BridgeAuthRoutes>. The smoke test's own pieces: /account and ReadyMark.
 import '@nebulr-group/bridge-react/styles';
 import { BridgeAuthRoutes, BridgeBootstrap, FeatureFlag, ProfileName, SignOutButton } from '@nebulr-group/bridge-react';
 import { StrictMode, useEffect } from 'react';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter, Link, Route, Routes, useLocation, useNavigate } from 'react-router';
-
-// The fake Bridge the smoke test starts (fake-bridge.mjs). A real app reads import.meta.env.VITE_BRIDGE_ISSUER instead.
-const ISSUER = `http://localhost:${import.meta.env.VITE_FAKE_BRIDGE_PORT ?? '4799'}/identity-access/apps/app-test`;
+import './index.css';
 
 // The page says when it is ready, as in Bridge's own demo: the smoke test waits for html[data-ready], never for a time.
 function ReadyMark() {
@@ -41,16 +42,19 @@ function Account() {
 }
 
 function App() {
-	const location = useLocation();
-	const navigate = useNavigate();
 	return (
-		<BridgeBootstrap issuer={ISSUER} rules={[{ match: '/', public: true }]} location={location} navigate={navigate}>
+		<BridgeBootstrap
+			issuer={import.meta.env.VITE_BRIDGE_ISSUER}
+			rules={[{ match: '/', public: true }]}
+			location={useLocation()}
+			navigate={useNavigate()}
+		>
 			<ReadyMark />
 			<main>
 				<Routes>
 					<Route path="/" element={<Home />} />
-					<Route path="/account" element={<Account />} />
 					<Route path="/auth/*" element={<BridgeAuthRoutes />} />
+					<Route path="/account" element={<Account />} />
 				</Routes>
 			</main>
 		</BridgeBootstrap>
