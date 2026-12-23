@@ -65,13 +65,15 @@ In your app's settings in Bridge, add your app's address as a browser address an
 ```tsx
 import { FeatureFlag, SignOutButton, bridgeFetch, useFlag, useSession } from '@nebulr-group/bridge-react';
 
-const session = useSession();            // loading | signed-out | signed-in (with the user and workspace)
+const session = useSession();            // loading | signed-out | signed-in (with the user and workspace: id, standing, role, privileges)
 const reports = useFlag('reports');      // { value, reason }: every gate is a flag
 <FeatureFlag flagKey="reports" upgrade><Reports /></FeatureFlag>
 await bridgeFetch('/api/tickets');       // your API, with the person's token
 ```
 
 Every store bridge-svelte has is here under the same name (`session`, `user`, `workspace`, `workspaces`, `me`, `flags`, `billing`, `plans`, `usage`, `liveStatus`, `entitlements`, …); read one in a component with `useStore(store)`, or the hooks `useSession`, `useUser`, `useMe`, `useWorkspace`, `useWorkspaces`, `useSignedIn`, `useBridge`, `useFlag`, `useQuota`. `<FeatureFlag>` takes the flag's key as `flagKey` (`key` is React's own prop).
+
+`useSession()`'s `workspace` is `{ id, standing, role, privileges }` once signed in: `role` and `privileges` are the person's, read from the access token, again at every renewal and workspace switch and kept across a reload, so they change at the next token renewal (minutes), not at once. Every gate is best made a feature flag: the flag's rule says why (a privilege, a plan feature or a rollout), and the owner can change it in the dashboard without a code change. The signed-in person's role and privileges are also available to app code, for display and your own choices. On the page they are never a security check: the server always checks again. (`useWorkspace()`'s `role` comes from the person's list of workspaces and fills in once that has loaded.)
 
 ## What it gives you
 
