@@ -8,7 +8,8 @@ import { memoryStorage } from '@nebulr-group/bridge-auth-core';
 import { createFakeIssuer } from '@nebulr-group/bridge-auth-core/testing';
 import { dropRequestFromAddress, getBridge, resetClient, startClient } from './client.js';
 import { resolveConfig, type BridgeConfig } from './config.js';
-import { flag } from './flags.js';
+import { flag, requireFlag } from './flags.js';
+import { resetRouter, setRouterSource } from './router.js';
 import { handoffSignIn, readHandoff } from './handoff.js';
 import { session, signedIn, workspace, workspaces } from './stores.js';
 import { bridgeBootstrap } from '../test-support/load.js';
@@ -446,6 +447,23 @@ describe('route hints in the browser: <BridgeBootstrap hints>', () => {
 			expect(get(flag('dashboard-preview'))).toBe(true);
 			expect(await outcome(load, '/preview')).toBe('307 /');
 		} finally {
+			delete (globalThis as { window?: unknown }).window;
+		}
+	});
+
+	it('requireFlag decides like a route: setHints never flips its answer or its redirect; useFlag reads the page', async () => {
+		(globalThis as { window?: unknown }).window = { location: { hash: '' } };
+		const went: string[] = [];
+		setRouterSource({ pathname: '/', search: '', hash: '' }, (to) => void went.push(to));
+		try {
+			const { client } = withRule({ hints: () => ({ betaEnrolled: false }) });
+			await client.signIn.start({ email: 'bob@acme.test', password: PASSWORD, workspace: 'ws-acme' });
+			await client.flags.setHints({ betaEnrolled: true });
+			expect(get(flag('dashboard-preview'))).toBe(true);
+			expect(await requireFlag('dashboard-preview', { redirectTo: '/' })).toBe(false);
+			expect(went).toEqual(['/']);
+		} finally {
+			resetRouter();
 			delete (globalThis as { window?: unknown }).window;
 		}
 	});

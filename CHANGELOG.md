@@ -2,6 +2,14 @@
 
 ## [Unreleased]
 
+## [1.0.0-alpha.11] - 2026-12-23
+
+Caught up with lead `@nebulr-group/bridge-svelte` 1.0.0-alpha.51 (its fixes are on its server, which this package has none of). On `@nebulr-group/bridge-auth-core` 1.0.0-alpha.41.
+
+### Fixed
+
+- **`requireFlag(key, { redirectTo })` decides like a route.** It read the page's flag results, so a page's `setHints` could turn it on and skip its redirect. It now reads `flags.forRoutes()` (the app's hints alone), as the route rules and bridge-svelte's and bridge-angular's `requireFlag` do. What shows or hides something on the page (`useFlag`, `flag`, `<FeatureFlag>`) still reads the page's results, `setHints` included.
+
 ## [1.0.0-alpha.10] - 2026-12-23
 
 Caught up with lead `@nebulr-group/bridge-svelte` 1.0.0-alpha.50 (hints that reach route rules, TBP-1368). On `@nebulr-group/bridge-auth-core` 1.0.0-alpha.41 (was alpha.40).
