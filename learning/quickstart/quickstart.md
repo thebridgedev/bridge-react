@@ -123,7 +123,7 @@ The stores bridge-svelte has are here under the same names: `session`, `user`, `
   tokenOrigins            // other origins your API runs on, for bridgeFetch
   live                    // true
   storage                 // 'local' (default) or 'memory'
-  hints                   // values flag rules may read, such as a country
+  hints hintsTimeoutMs    // values flag rules may read: fixed, or ({ workspace }) => ({ ... }); setHints never changes a route
   flags={{ billingManage, teamManage, appActive, auditRead }} // the flags Bridge's own screens gate on
   billing={{ base, paywall, upgradeDialog, back }}           // '/subscription', its plan page, true, '/'
   handoff linkAddress hosted                                  // off unless set

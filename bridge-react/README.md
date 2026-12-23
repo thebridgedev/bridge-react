@@ -75,6 +75,19 @@ Every store bridge-svelte has is here under the same name (`session`, `user`, `w
 
 `useSession()`'s `workspace` is `{ id, standing, role, privileges }` once signed in: `role` and `privileges` are the person's, read from the access token, again at every renewal and workspace switch and kept across a reload, so they change at the next token renewal (minutes), not at once. Every gate is best made a feature flag: the flag's rule says why (a privilege, a plan feature or a rollout), and the owner can change it in the dashboard without a code change. The signed-in person's role and privileges are also available to app code, for display and your own choices. On the page they are never a security check: the server always checks again. (`useWorkspace()`'s `role` comes from the person's list of workspaces and fills in once that has loaded.)
 
+### Hints that reach route rules
+
+A flag whose rule reads a hint (the flag `dashboard-preview` with the rule `betaEnrolled eq true`) can gate a route. Give the hints to `<BridgeBootstrap>`:
+
+```tsx
+<BridgeBootstrap
+  rules={[{ match: '/dashboard-preview', featureFlag: 'dashboard-preview', redirectTo: '/dashboard' }]}
+  hints={async ({ workspace }) => ({ betaEnrolled: workspace !== null && (await api.isBetaEnrolled(workspace.id)) })}
+>
+```
+
+`workspace` is `{ id }`, or null for a visitor. The function is called before the first flag load, so the first route decision already has its answer (the guard waits for it), and again at every workspace switch, which drops the old workspace's hints at once. Fixed values work too (`hints={{ country: 'SE' }}`). If it throws or takes longer than `hintsTimeoutMs` (2000), flags are read without your hints: a flag that needs one stays off and the route stays closed, with one `[bridge]` warning. `getBridge().flags.setHints(...)` is for things that change on a page, and never affects a route rule. Browser hints can be changed by the visitor, so a route that protects data is decided on your server, with your server's own hints (for example `bridgeMiddleware({ hints })` in `@nebulr-group/bridge-nextjs`). Who the person is always comes from their token; keys starting with `bridge:` are left out.
+
 ## What it gives you
 
 | Area | Pieces |
