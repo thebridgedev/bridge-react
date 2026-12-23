@@ -88,7 +88,7 @@ function Reports() {
 const tickets = await bridgeFetch('/api/tickets'); // your API, with the person's token
 ```
 
-Every gate is a flag, and the flag's rule says why (a privilege, a plan feature or a rollout): the owner can change it in the dashboard without a code change. App code never reads the plan to decide. The signed-in person's role and privileges are also available to app code, for display and your own choices; on the page they are never a security check, because the server always checks again. A page is gated with a rule's `featureFlag`:
+Every gate is a flag, and the flag's rule says why (a privilege, a plan feature or a rollout): the owner can change it in the dashboard without a code change. App code never reads the plan to decide. The signed-in person's role and privileges are also available to app code, for display and your own choices; on the page they are never a security check: your server must check again (with a flag or the server Actor's privileges). A page is gated with a rule's `featureFlag`:
 
 ```tsx
 rules={[{ match: '/', public: true }, { match: '/reports', featureFlag: 'reports', redirectTo: '/' }]}
@@ -96,7 +96,7 @@ rules={[{ match: '/', public: true }, { match: '/reports', featureFlag: 'reports
 
 The stores bridge-svelte has are here under the same names: `session`, `user`, `signedIn`, `workspace`, `workspaces`, `me`, `flags`, `flagsStatus`, `billing`, `plans`, `usage`, `liveStatus`, `entitlements`, `billingGate`. Read one in a component with `useStore(store)`, or with its hook (`useSession`, `useUser`, `useSignedIn`, `useWorkspace`, `useWorkspaces`, `useMe`, `useBridge`). Outside React, `store.subscribe(…)` and `getBridge()` work as in bridge-svelte.
 
-`useSession()`'s `workspace` is `{ id, standing, role, privileges }` once signed in: `role` and `privileges` are the person's, read from the access token, again at every renewal and workspace switch and kept across a reload, so they change at the next token renewal (minutes), not at once. Every gate is best made a feature flag: the flag's rule says why (a privilege, a plan feature or a rollout), and the owner can change it in the dashboard without a code change. The signed-in person's role and privileges are also available to app code, for display and your own choices. On the page they are never a security check: the server always checks again. (`useWorkspace()`'s `role` comes from the person's list of workspaces and fills in once that has loaded.)
+`useSession()`'s `workspace` is `{ id, standing, role, privileges }` once signed in: `role` and `privileges` are the person's, read from the access token, again at every renewal and workspace switch and kept across a reload, so they change at the next token renewal (minutes), not at once. Every gate is best made a feature flag: the flag's rule says why (a privilege, a plan feature or a rollout), and the owner can change it in the dashboard without a code change. The signed-in person's role and privileges are also available to app code, for display and your own choices. On the page they are never a security check: your server must check again (with a flag or the server Actor's privileges). (`useWorkspace()`'s `role` comes from the person's list of workspaces and fills in once that has loaded.)
 
 ## Differences from bridge-svelte
 
