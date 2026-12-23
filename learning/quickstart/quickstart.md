@@ -88,7 +88,7 @@ function Reports() {
 const tickets = await bridgeFetch('/api/tickets'); // your API, with the person's token
 ```
 
-Every gate is a flag, and the flag's rule says why (a privilege, a plan feature or a rollout): the owner can change it in the dashboard without a code change. The signed-in person's role and privileges are also available to app code, for display and your own choices; on the page they are never a security check, because the server always checks again. A page is gated with a rule's `featureFlag`:
+Every gate is a flag, and the flag's rule says why (a privilege, a plan feature or a rollout): the owner can change it in the dashboard without a code change. App code never reads the plan to decide. The signed-in person's role and privileges are also available to app code, for display and your own choices; on the page they are never a security check, because the server always checks again. A page is gated with a rule's `featureFlag`:
 
 ```tsx
 rules={[{ match: '/', public: true }, { match: '/reports', featureFlag: 'reports', redirectTo: '/' }]}
