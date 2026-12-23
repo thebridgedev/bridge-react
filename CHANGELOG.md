@@ -34,7 +34,7 @@ Caught up with lead `@nebulr-group/bridge-svelte` 1.0.0-alpha.49 (the signed-in 
 
 ### Added
 
-- **The signed-in person's role and privileges (TBP-1367), as in bridge-svelte.** `useSession()` (and the `session` store) gives `workspace` as `{ id, standing, role, privileges }`: `role` (`string | null`) and `privileges` (`readonly string[]`), read from the access token by auth-core, again at every renewal and workspace switch, and kept across a reload. They are for display and the app's own choices: every gate is best made a feature flag, and on the page they are never a security check: the app's own server must check again (with a flag or the server Actor's privileges). They change at the next token renewal (minutes), not at once. `useWorkspace()` is unchanged (its `role` still comes from the person's list of workspaces). Additive: nothing existing changes.
+- **The signed-in person's role and privileges (TBP-1367), as in bridge-svelte.** `useSession()` (and the `session` store) gives `workspace` as `{ id, standing, role, privileges }`: `role` (`string | null`) and `privileges` (`readonly string[]`), read from the access token by auth-core, again at every renewal and workspace switch, and kept across a reload. They are for display and the app's own choices: every gate is best made a feature flag, and on the page they are never a security check, because the server always checks again. They change at the next token renewal (minutes), not at once. `useWorkspace()` is unchanged (its `role` still comes from the person's list of workspaces). Additive: nothing existing changes.
 
 ## [1.0.0-alpha.8] - 2026-12-21
 
