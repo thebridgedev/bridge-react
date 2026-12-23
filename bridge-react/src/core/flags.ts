@@ -22,7 +22,9 @@ export function flagReason(key: string): Readable<FlagReason | null> {
 
 /**
  * Waits for flag results and answers whether the flag is on. When it is off and `redirectTo` is given, the person is
- * sent there. For code outside a route rule, such as an action; a page is gated with a rule's `featureFlag`.
+ * sent there. A route decision, like a rule's `featureFlag`: it reads `flags.forRoutes()` (the app's hints alone), so
+ * a page's own `setHints` never changes it. To show or hide something by what the page knows, read `useFlag(key)`
+ * (the page's results, `setHints` included).
  *
  * ```ts
  * if (!(await requireFlag('reports', { redirectTo: '/' }))) return;
@@ -32,7 +34,8 @@ export async function requireFlag(key: string, options: { redirectTo?: string } 
 	const client = getBridge();
 	await client.ready.catch(() => undefined);
 	if (get(client.flags.status) !== 'ready') await client.flags.load().catch(() => undefined);
-	if (client.flags.enabled(key)) return true;
+	// A route decision: the app's hints alone, never the page's own (`setHints`).
+	if (client.flags.forRoutes().enabled(key)) return true;
 	if (options.redirectTo !== undefined) await goto(options.redirectTo, { replaceState: true });
 	return false;
 }
