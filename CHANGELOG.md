@@ -2,6 +2,20 @@
 
 ## [Unreleased]
 
+## [1.0.0-alpha.10] - 2026-12-23
+
+Caught up with lead `@nebulr-group/bridge-svelte` 1.0.0-alpha.50 (hints that reach route rules, TBP-1368). On `@nebulr-group/bridge-auth-core` 1.0.0-alpha.41 (was alpha.40).
+
+### Added
+
+- **`<BridgeBootstrap hints hintsTimeoutMs>`: the hints can be a function (TBP-1368), as in bridge-svelte.** `hints: ({ workspace }) => hints | Promise<hints>`, `workspace` being `{ id }`, or null for a visitor. It is called before the first flag load, so the first route decision already has its answer (the guard waits for it), and again at every workspace switch. The old workspace's hints are dropped at once and never used for the new one. Fixed hints keep working. If the function throws or takes longer than `hintsTimeoutMs` (default 2000), flags are read without the app's hints, so a flag that needs one stays off and the route stays closed, with a `[bridge]` warning once per session. The function is read when the client starts.
+
+### Changed
+
+- **Fixed `hints` now go with the first flag load.** Before, they were set once the client had started, which meant a second load, so the first route check could see results without them.
+- **`flags.setHints` is the page's layer, and never changes a route decision.** It adds the page's own hints over the app's (the page wins on a key, and each call replaces the page's layer only). The route guard reads auth-core's `flags.forRoutes()` (the results route rules read: app hints only).
+- **Hint keys starting with `bridge:` are left out** of every app hint (auth-core alpha.41), with one `[bridge]` warning. They are The Bridge's own facts.
+
 ## [1.0.0-alpha.9] - 2026-12-23
 
 Caught up with lead `@nebulr-group/bridge-svelte` 1.0.0-alpha.49 (the signed-in person's role and privileges, TBP-1367). On `@nebulr-group/bridge-auth-core` 1.0.0-alpha.40 (was alpha.39).
